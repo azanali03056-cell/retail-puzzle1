@@ -30,7 +30,7 @@ export async function POST(req: Request) {
       'svix-timestamp': svix_timestamp,
       'svix-signature': svix_signature,
     }) as WebhookEvent
-  } catch (err) {
+  } catch {
     return new Response('Invalid webhook signature', { status: 400 })
   }
 
@@ -40,7 +40,8 @@ export async function POST(req: Request) {
     const { id, email_addresses, first_name, last_name, public_metadata } = evt.data
     const email = email_addresses[0]?.email_address
     const full_name = [first_name, last_name].filter(Boolean).join(' ') || null
-    const role = (public_metadata as any)?.role || 'buyer'
+    const meta = public_metadata as Record<string, string>
+    const role = meta?.role || 'buyer'
 
     const { error } = await supabase
       .from('profiles')
