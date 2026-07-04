@@ -1,8 +1,9 @@
-﻿import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
+import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
 
 const isPublicRoute = createRouteMatcher([
   '/',
+  '/preview',
   '/categories/(.*)',
   '/products/(.*)',
   '/store/(.*)',
@@ -41,7 +42,7 @@ export default clerkMiddleware(async (auth, req) => {
     return NextResponse.redirect(signInUrl)
   }
 
-  const role = (sessionClaims?.publicMetadata as any)?.role
+  const role = (sessionClaims?.publicMetadata as Record<string, unknown>)?.role
 
   if (isAdminRoute(req) && role !== 'admin') {
     return NextResponse.redirect(new URL('/dashboard', req.url))

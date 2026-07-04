@@ -11,7 +11,7 @@ export default function Home() {
         Retail Puzzle
       </h1>
 
-      <p className="text-sm text-[#C8963A] mb-3 tracking-widest uppercase font-semibold">
+      <p className="text-sm text-[#0D0B08] mb-3 tracking-widest uppercase font-semibold">
         Pakistan Premium Marketplace
       </p>
 

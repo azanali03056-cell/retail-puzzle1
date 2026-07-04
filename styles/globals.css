@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 :root {
   --color-brand: #0D0B08;
@@ -10,25 +10,39 @@
   --color-bg-secondary: #EFE9DE;
   --color-surface: #FDFAF6;
   --color-divider: #DDD4C4;
-  --color-divider-dark: #C4B9A8;
-  --color-text: #1A1510;
   --color-text-muted: #6B5E4E;
-  --color-text-subtle: #9C8E80;
   --color-success: #2D7A4F;
   --color-success-bg: #EBF5EF;
   --color-danger: #C43B3B;
   --color-danger-bg: #FDEAEA;
-  --color-info: #2B5FA8;
   --color-warning: #B8860B;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-heading: 'Raleway', sans-serif;
-  --font-body: 'Lato', sans-serif;
+}
+
+@theme inline {
+  --color-brand: var(--color-brand);
+  --color-brand-soft: var(--color-brand-soft);
+  --color-amber: var(--color-amber);
+  --color-amber-hover: var(--color-amber-hover);
+  --color-amber-pale: var(--color-amber-pale);
+  --color-bg: var(--color-bg);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-surface: var(--color-surface);
+  --color-divider: var(--color-divider);
+  --color-text-muted: var(--color-text-muted);
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-danger: var(--color-danger);
+  --color-danger-bg: var(--color-danger-bg);
+  --color-warning: var(--color-warning);
+  --font-display: var(--font-display);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
 }
 
 html,
 body {
   background-color: var(--color-bg);
-  color: var(--color-text);
+  color: var(--color-brand-soft);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
