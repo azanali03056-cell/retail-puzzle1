@@ -3,7 +3,6 @@ import { NextResponse } from 'next/server'
 
 const isPublicRoute = createRouteMatcher([
   '/',
-  '/preview',
   '/categories/(.*)',
   '/products/(.*)',
   '/store/(.*)',
@@ -17,6 +16,7 @@ const isPublicRoute = createRouteMatcher([
   '/faq',
   '/blog(.*)',
   '/api/payments/(.*)',
+  '/3d/(.*)',
 ])
 
 const isAdminRoute = createRouteMatcher([
@@ -42,7 +42,7 @@ export default clerkMiddleware(async (auth, req) => {
     return NextResponse.redirect(signInUrl)
   }
 
-  const role = (sessionClaims?.publicMetadata as Record<string, unknown>)?.role
+  const role = (sessionClaims?.publicMetadata as any)?.role
 
   if (isAdminRoute(req) && role !== 'admin') {
     return NextResponse.redirect(new URL('/dashboard', req.url))
@@ -57,7 +57,7 @@ export default clerkMiddleware(async (auth, req) => {
 
 export const config = {
   matcher: [
-    '/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',
+    '/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|glb)).*)',
     '/(api|trpc)(.*)',
   ],
 }
