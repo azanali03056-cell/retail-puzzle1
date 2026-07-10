@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { ShieldCheck, CreditCard, RotateCcw, Headphones } from 'lucide-react';
 

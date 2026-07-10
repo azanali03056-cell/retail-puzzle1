@@ -4,6 +4,11 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 
+const MODEL_PATHS = [
+  '/3d/perfume.glb', '/3d/sneaker.glb', '/3d/phone.glb', '/3d/watch.glb',
+  '/3d/bag.glb', '/3d/headphones.glb', '/3d/kurta.glb', '/3d/skincare.glb',
+];
+
 function HeroLoading({ showText }: { showText: boolean }) {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -56,7 +61,7 @@ function HeroContent() {
   );
 }
 
-export function Hero3D({ initialModel }: { initialModel: string }) {
+export function Hero3D() {
   const canvasRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(true);
@@ -113,7 +118,7 @@ export function Hero3D({ initialModel }: { initialModel: string }) {
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       container.appendChild(renderer.domElement);
 
-      // Lighting
+      // Lighting — pure white to show real GLB colors
       const ambient = new THREE.AmbientLight(0xffffff, 0.9);
       scene.add(ambient);
       const directional1 = new THREE.DirectionalLight(0xffffff, 1.4);
@@ -132,6 +137,10 @@ export function Hero3D({ initialModel }: { initialModel: string }) {
       const gltfLoader = new GLTFLoader();
       gltfLoader.setDRACOLoader(dracoLoader);
 
+      // Pick random model
+      const modelIndex = Math.floor(Math.random() * MODEL_PATHS.length);
+      const modelPath = MODEL_PATHS[modelIndex];
+
       // 8s timeout
       let timedOut = false;
       const timeoutId = setTimeout(() => {
@@ -141,7 +150,7 @@ export function Hero3D({ initialModel }: { initialModel: string }) {
       }, 8000);
 
       gltfLoader.load(
-        initialModel,
+        modelPath,
         (gltf) => {
           if (timedOut) return;
           clearTimeout(timeoutId);
@@ -258,7 +267,7 @@ export function Hero3D({ initialModel }: { initialModel: string }) {
       setLoading(false);
       setCanvasReady(false);
     }
-  }, [initialModel]);
+  }, []);
 
   useEffect(() => {
     if (useCanvas) {
