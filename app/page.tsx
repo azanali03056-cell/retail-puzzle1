@@ -12,12 +12,15 @@ import { SellerSpotlight } from '@/components/homepage/SellerSpotlight';
 import { TrustSignals } from '@/components/homepage/TrustSignals';
 import { Newsletter } from '@/components/homepage/Newsletter';
 
+export const dynamic = 'force-dynamic';
+
 const MODEL_PATHS = [
   '/3d/perfume.glb', '/3d/sneaker.glb', '/3d/phone.glb', '/3d/watch.glb',
   '/3d/bag.glb', '/3d/headphones.glb', '/3d/kurta.glb', '/3d/skincare.glb',
 ];
 
 export default function Home() {
+  // eslint-disable-next-line react-hooks/purity
   const initialModel = MODEL_PATHS[Math.floor(Math.random() * MODEL_PATHS.length)];
 
   return (

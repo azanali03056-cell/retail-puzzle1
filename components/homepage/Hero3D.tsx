@@ -4,11 +4,6 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 
-const MODEL_PATHS = [
-  '/3d/perfume.glb', '/3d/sneaker.glb', '/3d/phone.glb', '/3d/watch.glb',
-  '/3d/bag.glb', '/3d/headphones.glb', '/3d/kurta.glb', '/3d/skincare.glb',
-];
-
 function HeroLoading({ showText }: { showText: boolean }) {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -263,14 +258,13 @@ export function Hero3D({ initialModel }: { initialModel: string }) {
       setLoading(false);
       setCanvasReady(false);
     }
-  }, []);
+  }, [initialModel]);
 
   useEffect(() => {
     if (useCanvas) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       initThreeJS();
     } else {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoading(false);
     }
     return () => {
