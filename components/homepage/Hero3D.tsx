@@ -61,7 +61,7 @@ function HeroContent() {
   );
 }
 
-export function Hero3D() {
+export function Hero3D({ initialModel }: { initialModel: string }) {
   const canvasRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(true);
@@ -137,10 +137,6 @@ export function Hero3D() {
       const gltfLoader = new GLTFLoader();
       gltfLoader.setDRACOLoader(dracoLoader);
 
-      // Pick random model
-      const modelIndex = Math.floor(Math.random() * MODEL_PATHS.length);
-      const modelPath = MODEL_PATHS[modelIndex];
-
       // 8s timeout
       let timedOut = false;
       const timeoutId = setTimeout(() => {
@@ -150,7 +146,7 @@ export function Hero3D() {
       }, 8000);
 
       gltfLoader.load(
-        modelPath,
+        initialModel,
         (gltf) => {
           if (timedOut) return;
           clearTimeout(timeoutId);
