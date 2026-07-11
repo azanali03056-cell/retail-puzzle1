@@ -101,7 +101,7 @@ export function Footer() {
         {/* Legal Bar */}
         <div className="mt-12 pt-6 border-t border-white/8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-[family-name:var(--font-body)] font-normal text-[12px] text-white/40">
-            © 2025 Retail Puzzle. All rights reserved.
+            © 2026 Retail Puzzle. All rights reserved.
           </p>
           <p className="font-[family-name:var(--font-heading)] font-medium text-[11px] text-white/40 tracking-[0.05em]">
             JazzCash · EasyPaisa · COD
