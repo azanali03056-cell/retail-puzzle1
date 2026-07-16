@@ -17,39 +17,19 @@ const isPublicRoute = createRouteMatcher([
   '/blog(.*)',
   '/api/payments/(.*)',
   '/3d/(.*)',
-])
-
-const isAdminRoute = createRouteMatcher([
-  '/dashboard/admin(.*)',
-  '/api/admin/(.*)',
-])
-
-const isSellerRoute = createRouteMatcher([
   '/dashboard(.*)',
-  '/api/seller/(.*)',
-  '/api/upload/(.*)',
-  '/api/ai/(.*)',
+  '/account(.*)',
 ])
 
 export default clerkMiddleware(async (auth, req) => {
   if (isPublicRoute(req)) return NextResponse.next()
 
-  const { userId, sessionClaims } = await auth()
+  const { userId } = await auth()
 
   if (!userId) {
     const signInUrl = new URL('/auth/sign-in', req.url)
     signInUrl.searchParams.set('redirect', req.url)
     return NextResponse.redirect(signInUrl)
-  }
-
-  const role = (sessionClaims?.publicMetadata as any)?.role
-
-  if (isAdminRoute(req) && role !== 'admin') {
-    return NextResponse.redirect(new URL('/dashboard', req.url))
-  }
-
-  if (isSellerRoute(req) && role !== 'seller' && role !== 'admin') {
-    return NextResponse.redirect(new URL('/', req.url))
   }
 
   return NextResponse.next()
