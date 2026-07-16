@@ -24,8 +24,8 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <div className={`group bg-[#FDFAF6] border border-[#DDD4C4] rounded-lg overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg flex flex-col h-full ${product.stockCount === 0 ? 'opacity-60' : ''}`}>
-      <Link href={`/products/${product.slug}`} className="block relative w-full aspect-[4/5] bg-[#EFE9DE] shrink-0 overflow-hidden" style={{ background: getGradient(product.category) }}>
+    <Link href={`/products/${product.slug || product.id}`} className={`group bg-[#FDFAF6] border border-[#DDD4C4] rounded-lg overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg flex flex-col h-full ${product.stockCount === 0 ? 'opacity-60' : ''}`}>
+      <div className="block relative w-full aspect-[4/5] bg-[#EFE9DE] shrink-0 overflow-hidden" style={{ background: getGradient(product.category) }}>
         
         <div className="absolute top-3 left-3 flex flex-col gap-2">
           {product.isNew && <Badge variant="newArrival">New</Badge>}
@@ -53,18 +53,18 @@ export function ProductCard({ product }: { product: Product }) {
             Quick View
           </button>
         </div>
-      </Link>
+      </div>
 
       <div className="p-4 flex flex-col flex-1">
-        <Link href={`/store/${product.storeSlug}`} className="text-[#C8963A] text-xs font-semibold uppercase tracking-widest font-[family-name:var(--font-heading)] mb-1.5 hover:underline w-fit">
+        <div className="text-[#C8963A] text-xs font-semibold uppercase tracking-widest font-[family-name:var(--font-heading)] mb-1.5 w-fit">
           {product.brand}
-        </Link>
+        </div>
 
-        <Link href={`/products/${product.slug}`} className="group-hover:text-[#C8963A] transition-colors">
+        <div className="group-hover:text-[#C8963A] transition-colors">
           <h3 className="font-[family-name:var(--font-display)] font-medium text-[19px] text-[#1A1510] leading-tight line-clamp-2 mb-2">
             {product.title}
           </h3>
-        </Link>
+        </div>
 
         <div className="flex items-center gap-2 mb-3 mt-auto">
           <RatingStars value={product.rating} size="sm" />
@@ -94,6 +94,6 @@ export function ProductCard({ product }: { product: Product }) {
           )}
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
