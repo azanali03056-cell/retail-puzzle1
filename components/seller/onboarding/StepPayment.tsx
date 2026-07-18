@@ -17,7 +17,7 @@ interface StepPaymentProps {
 }
 
 export function StepPayment({ onNext, onBack, defaultValues }: StepPaymentProps) {
-  const { register, handleSubmit, formState: { errors }, watch, setError, clearErrors } = useForm<PaymentData>({
+  const { register, handleSubmit, formState: { errors }, setError, clearErrors } = useForm<PaymentData>({
     defaultValues: defaultValues || {}
   });
 
