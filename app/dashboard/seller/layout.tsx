@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { SellerSidebar } from '@/components/dashboard/SellerSidebar'
 import { DashboardMobileNav } from '@/components/dashboard/DashboardMobileNav'
 import { ToastProvider } from '@/components/ui/Toast'
-import { SidebarProvider, useSidebar } from '@/components/providers/SidebarContext'
+import { SidebarProvider } from '@/components/providers/SidebarContext'
 
 function MainContent({ children }: { children: React.ReactNode }) {
   return (

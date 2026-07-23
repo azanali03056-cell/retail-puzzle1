@@ -1,5 +1,7 @@
+
 'use client'
 
+import { GeminiKeyManager } from '@/components/seller/GeminiKeyManager'
 import React, { useState, useRef } from 'react'
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader'
 import { Tabs } from '@/components/ui/Tabs'
@@ -69,7 +71,7 @@ function StoreIdentityTab() {
             <label className="block mb-1.5 font-[family-name:var(--font-heading)] font-semibold uppercase text-[11px] tracking-[0.15em] text-[#1A1510]">
               Store Logo (1:1)
             </label>
-            <div 
+            <div
               className="border-2 border-dashed border-[#DDD4C4] rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EFE9DE] transition-colors relative h-[200px]"
               onClick={() => !logoPreview && logoInputRef.current?.click()}
             >
@@ -100,7 +102,7 @@ function StoreIdentityTab() {
             <label className="block mb-1.5 font-[family-name:var(--font-heading)] font-semibold uppercase text-[11px] tracking-[0.15em] text-[#1A1510]">
               Store Banner (16:9)
             </label>
-            <div 
+            <div
               className="border-2 border-dashed border-[#DDD4C4] rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#EFE9DE] transition-colors relative h-[200px]"
               onClick={() => !bannerPreview && bannerInputRef.current?.click()}
             >
@@ -243,12 +245,22 @@ export default function SettingsPage() {
     { id: 'identity', label: 'Store Identity', content: <StoreIdentityTab /> },
     { id: 'payment', label: 'Payment', content: <PaymentTab /> },
     { id: 'notifications', label: 'Notifications', content: <NotificationsTab /> },
+    { 
+      id: 'ai', 
+      label: 'AI Features', 
+      content: (
+        <GeminiKeyManager
+          onKeyChange={(hasKey) => {
+            console.log('Gemini key status:', hasKey)
+          }}
+        />
+      ) 
+    },
   ]
 
   return (
     <>
       <DashboardHeader title="Settings" />
-
       <div className="p-6">
         <div className="bg-[#FDFAF6] border border-[#DDD4C4] rounded-xl p-5">
           <Tabs tabs={tabs} defaultTab="identity" />
