@@ -1,17 +1,22 @@
 'use client'
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Product } from '@/lib/data/products';
 import { Badge } from '@/components/ui/Badge';
 import { RatingStars } from '@/components/ui/RatingStars';
 import { Button } from '@/components/ui/Button';
-import { CheckCircle2, AlertCircle, XCircle, Heart, Truck, RotateCcw, Shield, MessageCircle, Minus, Plus } from 'lucide-react';
+import { useCart } from '@/hooks/useCart';
+import { CheckCircle2, AlertCircle, XCircle, Heart, Truck, RotateCcw, Shield, MessageCircle, Minus, Plus, ShoppingBag } from 'lucide-react';
 
 export function ProductInfo({ product }: { product: Product }) {
+  const router = useRouter();
+  const { addToCart } = useCart();
   const [selectedVariant, setSelectedVariant] = useState<string>('');
   const [quantity, setQuantity] = useState<number>(1);
   const [wishlisted, setWishlisted] = useState<boolean>(false);
   const [showNotify, setShowNotify] = useState<boolean>(false);
+  const [addedToCart, setAddedToCart] = useState<boolean>(false);
 
   const formatPrice = (p: number) => `PKR ${p.toLocaleString('en-PK')}`;
 
@@ -32,6 +37,39 @@ export function ProductInfo({ product }: { product: Product }) {
     if (newQuantity >= 1 && newQuantity <= Math.min(product.stockCount, 10)) {
       setQuantity(newQuantity);
     }
+  };
+
+  const handleAddToCart = () => {
+    addToCart({
+      productId: product.id,
+      title: product.title,
+      brand: product.brand,
+      price: product.price,
+      comparePrice: product.comparePrice,
+      category: product.category,
+      quantity,
+      variant: selectedVariant || undefined,
+      storeSlug: product.storeSlug,
+      sellerId: product.sellerId,
+    });
+    setAddedToCart(true);
+    setTimeout(() => setAddedToCart(false), 2000);
+  };
+
+  const handleBuyNow = () => {
+    addToCart({
+      productId: product.id,
+      title: product.title,
+      brand: product.brand,
+      price: product.price,
+      comparePrice: product.comparePrice,
+      category: product.category,
+      quantity,
+      variant: selectedVariant || undefined,
+      storeSlug: product.storeSlug,
+      sellerId: product.sellerId,
+    });
+    router.push('/checkout');
   };
 
   return (
@@ -157,11 +195,28 @@ export function ProductInfo({ product }: { product: Product }) {
       <div className="pt-2">
         {product.inStock ? (
           <div className="flex flex-col lg:flex-row gap-3">
-            <Button className="flex-1 h-[52px] bg-[#C8963A] hover:bg-[#B3832B] text-white font-semibold">
-              ADD TO CART
+            <Button
+              className="flex-1 h-[52px]"
+              onClick={handleAddToCart}
+            >
+              {addedToCart ? (
+                <>
+                  <CheckCircle2 size={16} className="mr-2" />
+                  Added to Cart!
+                </>
+              ) : (
+                <>
+                  <ShoppingBag size={16} className="mr-2" />
+                  Add to Cart
+                </>
+              )}
             </Button>
-            <Button className="flex-1 h-[52px] bg-[#0D0B08] hover:bg-[#1A1510] text-white font-semibold">
-              BUY NOW
+            <Button
+              variant="secondary"
+              className="flex-1 h-[52px]"
+              onClick={handleBuyNow}
+            >
+              Buy Now
             </Button>
           </div>
         ) : (

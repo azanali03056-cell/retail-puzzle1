@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Search, Heart, ShoppingBag, Menu, X } from 'lucide-react';
 import { useAuth, UserButton } from '@clerk/nextjs';
+import { useCart } from '@/hooks/useCart';
+import { CartDrawer } from '@/components/cart/CartDrawer';
 
 const NAV_LINKS = [
   { label: 'Shop', href: '/categories' },
@@ -18,7 +20,9 @@ const NAV_LINKS = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
   const { userId } = useAuth();
+  const { cart } = useCart();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 80);
@@ -36,135 +40,152 @@ export function Header() {
   }, [mobileMenuOpen]);
 
   return (
-    <header
-      className={`
-        fixed top-0 left-0 right-0 z-40 bg-[#0D0B08] transition-shadow duration-300
-        ${scrolled ? 'shadow-[0_4px_20px_rgba(0,0,0,0.3)]' : ''}
-      `}
-    >
-      <div className="flex items-center justify-between h-[64px] md:h-[72px] px-4 md:px-8 max-w-[1440px] mx-auto">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-0 shrink-0">
-          <span className="font-[family-name:var(--font-display)] font-semibold text-[22px] tracking-[0.04em] text-[#FDFAF6]">
-            Retail
-          </span>
-          <span className="font-[family-name:var(--font-display)] font-semibold text-[22px] tracking-[0.04em] text-[#C8963A]">
-            Puzzle
-          </span>
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="
-                relative px-3 py-2 font-[family-name:var(--font-heading)] font-medium
-                text-[11px] uppercase tracking-[0.12em] text-white/65
-                hover:text-[#C8963A] transition-colors duration-200
-                after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[1px]
-                after:bg-[#C8963A] after:scale-x-0 after:origin-left
-                after:transition-transform after:duration-300
-                hover:after:scale-x-100
-              "
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        {/* Right Actions */}
-        <div className="flex items-center gap-1 md:gap-2">
-          <button className="w-[40px] h-[40px] rounded-full flex items-center justify-center text-white/65 hover:text-[#C8963A] hover:bg-white/5 transition-all duration-200">
-            <Search size={20} />
-          </button>
-          <button className="hidden md:flex w-[40px] h-[40px] rounded-full items-center justify-center text-white/65 hover:text-[#C8963A] hover:bg-white/5 transition-all duration-200">
-            <Heart size={20} />
-          </button>
-          <button className="relative w-[40px] h-[40px] rounded-full flex items-center justify-center text-white/65 hover:text-[#C8963A] hover:bg-white/5 transition-all duration-200">
-            <ShoppingBag size={20} />
-            <span className="absolute top-1 right-1 w-[16px] h-[16px] rounded-full bg-[#C8963A] text-[#0D0B08] text-[9px] font-bold flex items-center justify-center">
-              0
+    <>
+      <header
+        className={`
+          fixed top-0 left-0 right-0 z-40 bg-[#0D0B08] transition-shadow duration-300
+          ${scrolled ? 'shadow-[0_4px_20px_rgba(0,0,0,0.3)]' : ''}
+        `}
+      >
+        <div className="flex items-center justify-between h-[64px] md:h-[72px] px-4 md:px-8 max-w-[1440px] mx-auto">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-0 shrink-0">
+            <span className="font-[family-name:var(--font-display)] font-semibold text-[22px] tracking-[0.04em] text-[#FDFAF6]">
+              Retail
             </span>
-          </button>
+            <span className="font-[family-name:var(--font-display)] font-semibold text-[22px] tracking-[0.04em] text-[#C8963A]">
+              Puzzle
+            </span>
+          </Link>
 
-          {!userId ? (
-            <>
-              <Link
-                href="/auth/sign-up"
-                className="hidden md:inline-flex h-[36px] px-5 items-center justify-center rounded-full bg-[#C8963A] text-[#0D0B08] font-[family-name:var(--font-heading)] font-semibold text-[11px] uppercase tracking-[0.12em] hover:bg-[#DBA84A] transition-colors duration-200 ml-2"
-              >
-                Start Selling
-              </Link>
-              <Link
-                href="/auth/sign-in"
-                className="hidden md:inline-flex px-3 py-2 font-[family-name:var(--font-heading)] font-medium text-[11px] uppercase tracking-[0.12em] text-white/65 hover:text-[#C8963A] transition-colors duration-200"
-              >
-                Sign In
-              </Link>
-            </>
-          ) : (
-            <div className="hidden md:flex ml-2">
-              <UserButton
-                appearance={{
-                  elements: { avatarBox: 'w-[32px] h-[32px]' },
-                }}
-              />
-            </div>
-          )}
-
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden w-[40px] h-[40px] rounded-full flex items-center justify-center text-white/80 hover:bg-white/5 transition-colors"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-[64px] bg-[#0D0B08] z-30 overflow-y-auto">
-          <nav className="flex flex-col p-6 gap-1">
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
                 className="
-                  py-3 border-b border-white/8 font-[family-name:var(--font-heading)]
-                  font-medium text-[13px] uppercase tracking-[0.12em] text-white/70
+                  relative px-3 py-2 font-[family-name:var(--font-heading)] font-medium
+                  text-[11px] uppercase tracking-[0.12em] text-white/65
                   hover:text-[#C8963A] transition-colors duration-200
+                  after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[1px]
+                  after:bg-[#C8963A] after:scale-x-0 after:origin-left
+                  after:transition-transform after:duration-300
+                  hover:after:scale-x-100
                 "
               >
                 {link.label}
               </Link>
             ))}
-            <div className="mt-6 flex flex-col gap-3">
-              {!userId && (
-                <>
-                  <Link
-                    href="/auth/sign-up"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="h-[44px] flex items-center justify-center rounded-[4px] bg-[#C8963A] text-[#0D0B08] font-[family-name:var(--font-heading)] font-bold text-[12px] uppercase tracking-[0.15em]"
-                  >
-                    Start Selling
-                  </Link>
-                  <Link
-                    href="/auth/sign-in"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="h-[44px] flex items-center justify-center rounded-[4px] border border-white/20 text-white/70 font-[family-name:var(--font-heading)] font-bold text-[12px] uppercase tracking-[0.15em]"
-                  >
-                    Sign In
-                  </Link>
-                </>
-              )}
-            </div>
           </nav>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-1 md:gap-2">
+            <button className="w-[40px] h-[40px] rounded-full flex items-center justify-center text-white/65 hover:text-[#C8963A] hover:bg-white/5 transition-all duration-200">
+              <Search size={20} />
+            </button>
+            <button className="hidden md:flex w-[40px] h-[40px] rounded-full items-center justify-center text-white/65 hover:text-[#C8963A] hover:bg-white/5 transition-all duration-200">
+              <Heart size={20} />
+            </button>
+            <button
+              onClick={() => setCartOpen(true)}
+              className="relative w-[40px] h-[40px] rounded-full flex items-center justify-center text-white/65 hover:text-[#C8963A] hover:bg-white/5 transition-all duration-200"
+            >
+              <ShoppingBag size={20} />
+              {cart.itemCount > 0 && (
+                <span className="absolute top-0.5 right-0.5 w-[18px] h-[18px] rounded-full bg-[#C8963A] text-[#0D0B08] font-[family-name:var(--font-heading)] font-bold text-[10px] flex items-center justify-center animate-[scale-badge_0.3s_ease-out]">
+                  {cart.itemCount > 99 ? '99+' : cart.itemCount}
+                </span>
+              )}
+            </button>
+
+            {!userId ? (
+              <>
+                <Link
+                  href="/auth/sign-up"
+                  className="hidden md:inline-flex h-[36px] px-5 items-center justify-center rounded-full bg-[#C8963A] text-[#0D0B08] font-[family-name:var(--font-heading)] font-semibold text-[11px] uppercase tracking-[0.12em] hover:bg-[#DBA84A] transition-colors duration-200 ml-2"
+                >
+                  Start Selling
+                </Link>
+                <Link
+                  href="/auth/sign-in"
+                  className="hidden md:inline-flex px-3 py-2 font-[family-name:var(--font-heading)] font-medium text-[11px] uppercase tracking-[0.12em] text-white/65 hover:text-[#C8963A] transition-colors duration-200"
+                >
+                  Sign In
+                </Link>
+              </>
+            ) : (
+              <div className="hidden md:flex ml-2">
+                <UserButton
+                  appearance={{
+                    elements: { avatarBox: 'w-[32px] h-[32px]' },
+                  }}
+                />
+              </div>
+            )}
+
+            {/* Mobile Menu Toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden w-[40px] h-[40px] rounded-full flex items-center justify-center text-white/80 hover:bg-white/5 transition-colors"
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
-      )}
-    </header>
+
+        {/* Mobile Menu Overlay */}
+        {mobileMenuOpen && (
+          <div className="md:hidden fixed inset-0 top-[64px] bg-[#0D0B08] z-30 overflow-y-auto">
+            <nav className="flex flex-col p-6 gap-1">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="
+                    py-3 border-b border-white/8 font-[family-name:var(--font-heading)]
+                    font-medium text-[13px] uppercase tracking-[0.12em] text-white/70
+                    hover:text-[#C8963A] transition-colors duration-200
+                  "
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <div className="mt-6 flex flex-col gap-3">
+                {!userId && (
+                  <>
+                    <Link
+                      href="/auth/sign-up"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="h-[44px] flex items-center justify-center rounded-[4px] bg-[#C8963A] text-[#0D0B08] font-[family-name:var(--font-heading)] font-bold text-[12px] uppercase tracking-[0.15em]"
+                    >
+                      Start Selling
+                    </Link>
+                    <Link
+                      href="/auth/sign-in"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="h-[44px] flex items-center justify-center rounded-[4px] border border-white/20 text-white/70 font-[family-name:var(--font-heading)] font-bold text-[12px] uppercase tracking-[0.15em]"
+                    >
+                      Sign In
+                    </Link>
+                  </>
+                )}
+              </div>
+            </nav>
+          </div>
+        )}
+
+        <style dangerouslySetInnerHTML={{ __html: `
+          @keyframes scale-badge {
+            0% { transform: scale(0); }
+            60% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+          }
+        `}} />
+      </header>
+
+      <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
+    </>
   );
 }
