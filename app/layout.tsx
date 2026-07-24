@@ -1,6 +1,7 @@
-﻿import type { Metadata } from 'next'
+import type { Metadata } from 'next'
 import { ClerkProvider } from '@clerk/nextjs'
 import { Cormorant_Garamond, Raleway, Lato } from 'next/font/google'
+import { ToastProvider } from '@/components/ui/Toast'
 import '../styles/globals.css'
 
 const cormorant = Cormorant_Garamond({
@@ -42,7 +43,11 @@ export default function RootLayout({
         lang="en"
         className={`${cormorant.variable} ${raleway.variable} ${lato.variable}`}
       >
-        <body>{children}</body>
+        <body>
+          <ToastProvider>
+            {children}
+          </ToastProvider>
+        </body>
       </html>
     </ClerkProvider>
   )

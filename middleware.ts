@@ -19,6 +19,7 @@ const isPublicRoute = createRouteMatcher([
   '/api/ai/(.*)',
   '/3d/(.*)',
   '/dashboard(.*)',
+  '/orders(.*)',
   '/account(.*)',
   '/seller/(.*)',
 ])
