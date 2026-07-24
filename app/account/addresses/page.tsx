@@ -59,7 +59,7 @@ const DEFAULT_ADDRESSES: Address[] = [
   },
 ]
 
-export function getStoredAddresses(): Address[] {
+const getStoredAddresses = (): Address[] => {
   if (typeof window === 'undefined') return DEFAULT_ADDRESSES
   try {
     const stored = localStorage.getItem(ADDRESSES_KEY)
@@ -73,7 +73,7 @@ export function getStoredAddresses(): Address[] {
   }
 }
 
-export function saveStoredAddresses(addresses: Address[]): void {
+const saveStoredAddresses = (addresses: Address[]): void => {
   if (typeof window === 'undefined') return
   localStorage.setItem(ADDRESSES_KEY, JSON.stringify(addresses))
 }
@@ -160,7 +160,7 @@ export default function AddressesPage() {
     toast({
       title: 'Address Deleted',
       description: 'Address has been removed from your saved list.',
-      variant: 'default',
+      variant: 'info',
     })
   }
 
@@ -420,7 +420,7 @@ export default function AddressesPage() {
               id="isDefault"
               label="Set as default shipping address"
               checked={formIsDefault}
-              onChange={(checked) => setFormIsDefault(checked)}
+              onChange={(e) => setFormIsDefault(e.target.checked)}
             />
           </div>
 

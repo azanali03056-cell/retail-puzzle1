@@ -12,7 +12,7 @@ import { Heart, ShoppingBag, X } from 'lucide-react'
 
 const WISHLIST_KEY = 'rp_wishlist'
 
-export function getWishlistIds(): string[] {
+const getWishlistIds = (): string[] => {
   if (typeof window === 'undefined') return []
   try {
     const stored = localStorage.getItem(WISHLIST_KEY)
@@ -23,7 +23,7 @@ export function getWishlistIds(): string[] {
   }
 }
 
-export function removeFromWishlist(id: string): string[] {
+const removeFromWishlist = (id: string): string[] => {
   const current = getWishlistIds()
   const updated = current.filter((item) => item !== id)
   localStorage.setItem(WISHLIST_KEY, JSON.stringify(updated))
@@ -61,7 +61,7 @@ export default function WishlistPage() {
     toast({
       title: 'Item Removed',
       description: 'Product removed from your wishlist.',
-      variant: 'default',
+      variant: 'info',
     })
   }
 

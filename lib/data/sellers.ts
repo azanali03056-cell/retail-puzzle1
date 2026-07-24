@@ -19,6 +19,7 @@ export interface Seller {
     shipping: string;
     authentic: string;
   };
+  status?: 'approved' | 'pending' | 'suspended';
 }
 
 export const SELLERS: Seller[] = [
@@ -45,6 +46,7 @@ export const SELLERS: Seller[] = [
       shipping: 'Free shipping on orders above PKR 2,000',
       authentic: '100% authentic handcrafted products',
     },
+    status: 'approved',
   },
   {
     id: 's1',
@@ -69,6 +71,7 @@ export const SELLERS: Seller[] = [
       shipping: 'Free shipping on orders above PKR 3,000',
       authentic: 'Official Khaadi store on Retail Puzzle',
     },
+    status: 'approved',
   },
   {
     id: 's10',
@@ -93,6 +96,32 @@ export const SELLERS: Seller[] = [
       shipping: 'Free shipping nationwide',
       authentic: 'Official Samsung authorized reseller',
     },
+    status: 'approved',
+  },
+  {
+    id: 's11',
+    storeSlug: 'skechers-pk',
+    storeName: 'Skechers PK',
+    description:
+      'Global footwear brand bringing comfortable and stylish shoes.',
+    city: 'Lahore',
+    province: 'Punjab',
+    memberSince: 'August 2023',
+    rating: 3.2,
+    reviewCount: 56,
+    totalSales: 120,
+    responseRate: 60,
+    responseTime: 'within 24 hours',
+    isVerified: false,
+    bannerGradient:
+      'linear-gradient(135deg, #1A1A1A 0%, #333333 50%, #4D4D4D 100%)',
+    categories: ['Footwear'],
+    policies: {
+      returns: '14-day return on unworn shoes',
+      shipping: 'Free shipping above PKR 5,000',
+      authentic: 'Authorized Skechers retailer',
+    },
+    status: 'suspended',
   },
 ];
 
