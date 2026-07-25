@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { DollarSign, ArrowUpRight, ArrowDownRight, CreditCard, Building2, CheckCircle, Clock } from 'lucide-react'
+import { ArrowUpRight, CreditCard, Building2, CheckCircle, Clock } from 'lucide-react'
 
 // Mock Payout Requests
 const initialPayoutRequests = [
