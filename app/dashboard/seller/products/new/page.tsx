@@ -47,11 +47,9 @@ export default function NewProductPage() {
   useEffect(() => {
     if (images.length > 0) {
       const url = URL.createObjectURL(images[0])
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPreviewImage(url)
       return () => URL.revokeObjectURL(url)
     } else {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPreviewImage(null)
     }
   }, [images])

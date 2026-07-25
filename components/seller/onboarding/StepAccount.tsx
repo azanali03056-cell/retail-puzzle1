@@ -18,6 +18,7 @@ export function StepAccount({ onNext, isSignedIn, userEmail, userName }: StepAcc
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
+  // eslint-disable-next-line react-hooks/incompatible-library
   const password = watch('password');
 
   const onSubmit = () => {

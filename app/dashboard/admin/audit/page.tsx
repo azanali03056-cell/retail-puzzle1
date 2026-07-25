@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Shield, Activity, User, Download, Search, AlertTriangle, CheckCircle, Settings, Store, ShoppingBag } from 'lucide-react'
+import { Shield, Activity, User, Download, Search, Settings, Store, ShoppingBag } from 'lucide-react'
 
 // Mock Audit Logs (10 entries for Check 7)
 const mockLogs = [

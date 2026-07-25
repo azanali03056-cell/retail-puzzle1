@@ -22,9 +22,7 @@ export default function MyProfilePage() {
 
   useEffect(() => {
     if (user) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setFullName(user.fullName || user.firstName || '')
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPhone(user.primaryPhoneNumber?.phoneNumber || '03001234567')
     }
   }, [user])

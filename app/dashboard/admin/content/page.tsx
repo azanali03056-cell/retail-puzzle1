@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Layout, MessageSquare, Image as ImageIcon, Save, MonitorPlay } from 'lucide-react'
+import { MessageSquare, Image as ImageIcon, Save, MonitorPlay } from 'lucide-react'
 
 export default function AdminContentPage() {
   const [announcement, setAnnouncement] = useState('FLASH SALE: 20% OFF ALL SUMMER ARRIVALS. USE CODE SUMMER20')

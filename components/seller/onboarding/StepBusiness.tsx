@@ -42,6 +42,7 @@ export function StepBusiness({ onNext, onBack, defaultValues }: StepBusinessProp
     defaultValues: defaultValues || {}
   });
 
+  // eslint-disable-next-line react-hooks/incompatible-library
   const storeName = watch('storeName');
   const slug = storeName ? storeName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '') : '[store-name-slug]';
 

@@ -36,6 +36,7 @@ export function StepStoreSetup({ onNext, onBack, defaultValues }: StepStoreSetup
   const logoInputRef = useRef<HTMLInputElement>(null);
   const bannerInputRef = useRef<HTMLInputElement>(null);
 
+  // eslint-disable-next-line react-hooks/incompatible-library
   const description = watch('description') || '';
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, type: 'logo' | 'banner') => {
