@@ -66,6 +66,20 @@ export default function SellerSignupPage() {
     setIsSubmitting(true);
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    // Send seller welcome email
+    fetch('/api/email/welcome-seller', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sellerName: user?.fullName || 'New Seller',
+        sellerEmail: user?.primaryEmailAddress?.emailAddress,
+        storeName: businessData.storeName,
+        dashboardUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/dashboard/seller`,
+        addProductUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/dashboard/seller/products/new`,
+      }),
+    }).catch(console.error);
+
     router.push('/dashboard/seller?onboarding=complete');
   };
 

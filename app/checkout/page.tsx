@@ -122,6 +122,41 @@ export default function CheckoutPage() {
     setIsPlacing(true)
     await new Promise(resolve => setTimeout(resolve, 2000))
     const orderNumber = `RP-${Date.now().toString().slice(-8)}`
+    
+    const orderItems = cart.items.map(i => ({
+      title: i.title,
+      brand: i.brand,
+      quantity: i.quantity,
+      price: i.price,
+      variant: i.variant,
+    }))
+
+    // Send buyer confirmation email
+    fetch('/api/email/order-confirmed', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        buyerEmail: orderData.email,
+        buyerName: orderData.fullName || 'Valued Customer',
+        orderNumber,
+        items: orderItems,
+        subtotal: cart.total,
+        deliveryFee: cart.total > 2000 ? 0 : 150,
+        discount: 0,
+        total: cart.total + (cart.total > 2000 ? 0 : 150),
+        shippingAddress: orderData.addressLine1,
+        shippingCity: orderData.city,
+        estimatedDelivery: new Date(
+          Date.now() + 5 * 24 * 60 * 60 * 1000
+        ).toLocaleDateString('en-PK', {
+          weekday: 'long', year: 'numeric',
+          month: 'long', day: 'numeric'
+        }),
+        paymentMethod: orderData.paymentMethod,
+        trackingUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/orders/track/${orderNumber}`,
+      }),
+    }).catch(console.error) // Fire and forget — don't block checkout
+
     clearCart()
     router.push(`/orders/confirmed/${orderNumber}`)
   }
