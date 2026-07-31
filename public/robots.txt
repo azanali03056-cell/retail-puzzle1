@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /account/
+Disallow: /api/
+Disallow: /auth/
+
+Sitemap: https://retail-puzzle.vercel.app/sitemap.xml

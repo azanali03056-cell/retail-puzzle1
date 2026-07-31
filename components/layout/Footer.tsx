@@ -16,17 +16,16 @@ const SHOP_LINKS = [
 const SELLER_LINKS = [
   { label: 'Start Selling', href: '/seller/signup' },
   { label: 'Seller Dashboard', href: '/dashboard' },
-  { label: 'Seller Agreement', href: '/legal/seller-agreement' },
+  { label: 'Seller Agreement', href: '/about' },
   { label: 'Seller FAQ', href: '/faq' },
 ];
 
 const COMPANY_LINKS = [
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
-  { label: 'Blog', href: '/blog' },
   { label: 'FAQ', href: '/faq' },
-  { label: 'Privacy Policy', href: '/legal/privacy' },
-  { label: 'Terms of Service', href: '/legal/terms' },
+  { label: 'Privacy Policy', href: '/about' },
+  { label: 'Terms of Service', href: '/about' },
 ];
 
 const SOCIALS = [

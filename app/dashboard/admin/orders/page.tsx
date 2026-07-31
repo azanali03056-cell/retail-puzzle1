@@ -8,7 +8,7 @@ export default function AdminOrdersPage() {
   const [searchTerm, setSearchTerm] = useState('')
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const filteredOrders = orders.filter((order: any) => 
+  const filteredOrders = orders.filter((order: any) =>
     order.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
     order.shippingName.toLowerCase().includes(searchTerm.toLowerCase())
   )
@@ -89,7 +89,7 @@ export default function AdminOrdersPage() {
                     </div>
                   </td>
                   <td className="px-6 py-4 font-medium text-[#1A1510]">
-                    Rs. {order.total.toLocaleString()}
+                    PKR. {order.total.toLocaleString()}
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex justify-end gap-2">

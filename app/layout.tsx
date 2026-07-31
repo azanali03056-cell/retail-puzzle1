@@ -43,7 +43,36 @@ export default function RootLayout({
         lang="en"
         className={`${cormorant.variable} ${raleway.variable} ${lato.variable}`}
       >
-        <body>
+        <body className="overflow-x-hidden">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'WebSite',
+                name: 'Retail Puzzle',
+                url: 'https://retail-puzzle.vercel.app/',
+                potentialAction: {
+                  '@type': 'SearchAction',
+                  target: 'https://retail-puzzle.vercel.app/search?q={search_term_string}',
+                  'query-input': 'required name=search_term_string'
+                }
+              })
+            }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'Organization',
+                name: 'Retail Puzzle',
+                url: 'https://retail-puzzle.vercel.app/',
+                logo: 'https://retail-puzzle.vercel.app/logo.png',
+                description: 'Pakistan\'s Premium Marketplace'
+              })
+            }}
+          />
           <ToastProvider>
             {children}
           </ToastProvider>

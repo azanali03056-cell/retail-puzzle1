@@ -12,7 +12,7 @@ export default function AdminOverviewPage() {
     .filter((o: any) => o.status !== 'cancelled')
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .reduce((sum: number, o: any) => sum + o.total, 0)
-  
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const pendingOrders = orders.filter((o: any) => o.status === 'pending').length
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -51,7 +51,7 @@ export default function AdminOverviewPage() {
 
   const recentActivities = [
     { id: 1, text: 'Seller "Khaadi" published 4 new products', time: '2 hours ago', icon: ShoppingBag },
-    { id: 2, text: 'Payout of Rs. 450,000 processed for "Sapphire"', time: '5 hours ago', icon: DollarSign },
+    { id: 2, text: 'Payout of PKR. 450,000 processed for "Sapphire"', time: '5 hours ago', icon: DollarSign },
     { id: 3, text: 'New seller registration: "Gul Ahmed"', time: '1 day ago', icon: Store },
     { id: 4, text: 'System backup completed successfully', time: '1 day ago', icon: Clock },
   ]
@@ -102,7 +102,7 @@ export default function AdminOverviewPage() {
             {/* Simple CSS bars for mock chart */}
             {[40, 70, 45, 90, 65, 85, 100, 75, 50, 80, 60, 95].map((height, i) => (
               <div key={i} className="w-full bg-[#F8F4EE] rounded-t-sm group relative h-full flex items-end">
-                <div 
+                <div
                   className="w-full bg-[#C8963A]/40 group-hover:bg-[#C8963A] transition-colors rounded-t-sm"
                   style={{ height: `${height}%` }}
                 />

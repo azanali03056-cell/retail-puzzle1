@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Search, Heart, ShoppingBag, Menu, X } from 'lucide-react';
 import { useAuth, UserButton } from '@clerk/nextjs';
 import { useCart } from '@/hooks/useCart';
@@ -21,8 +22,10 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const { userId } = useAuth();
   const { cart } = useCart();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 80);
@@ -81,9 +84,46 @@ export function Header() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-1 md:gap-2">
-            <button className="w-[40px] h-[40px] rounded-full flex items-center justify-center text-white/65 hover:text-[#C8963A] hover:bg-white/5 transition-all duration-200">
-              <Search size={20} />
-            </button>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                const input = e.currentTarget.querySelector('input') as HTMLInputElement
+                if (input?.value.trim()) {
+                  router.push(`/search?q=${encodeURIComponent(input.value.trim())}`)
+                  setSearchOpen(false)
+                }
+              }}
+              className="flex items-center"
+            >
+              {searchOpen ? (
+                <div className="flex items-center gap-2">
+                  <input
+                    autoFocus
+                    type="text"
+                    placeholder="Search products..."
+                    className="bg-white/10 text-white placeholder-white/50 border border-white/20 rounded-lg px-3 py-1.5 text-sm w-48 focus:outline-none focus:border-[#C8963A]"
+                  />
+                  <button type="submit" className="text-white hover:text-[#C8963A]">
+                    <Search size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSearchOpen(false)}
+                    className="text-white/60 hover:text-white"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  className="w-9 h-9 flex items-center justify-center rounded-full text-white/70 hover:text-[#C8963A] hover:bg-white/10 transition-all"
+                >
+                  <Search size={20} />
+                </button>
+              )}
+            </form>
             <button className="hidden md:flex w-[40px] h-[40px] rounded-full items-center justify-center text-white/65 hover:text-[#C8963A] hover:bg-white/5 transition-all duration-200">
               <Heart size={20} />
             </button>

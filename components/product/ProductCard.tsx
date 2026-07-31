@@ -8,7 +8,32 @@ import { RatingStars } from '@/components/ui/RatingStars';
 import { Product } from '@/lib/data/products';
 
 export function ProductCard({ product }: { product: Product }) {
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const [isWishlisted, setIsWishlisted] = useState(() => {
+    if (typeof window === 'undefined') return false
+    try {
+      const stored = JSON.parse(localStorage.getItem('rp_wishlist') || '[]')
+      return stored.includes(product.id)
+    } catch {
+      return false
+    }
+  });
+
+  const toggleWishlist = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    try {
+      const stored: string[] = JSON.parse(
+        localStorage.getItem('rp_wishlist') || '[]'
+      )
+      const updated = isWishlisted
+        ? stored.filter(id => id !== product.id)
+        : [...stored, product.id]
+      localStorage.setItem('rp_wishlist', JSON.stringify(updated))
+      setIsWishlisted(!isWishlisted)
+    } catch {
+      console.error('Wishlist error')
+    }
+  };
 
   const formatPrice = (p: number) => `PKR ${p.toLocaleString('en-PK')}`;
 
@@ -26,6 +51,20 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.slug || product.id}`} className={`group bg-[#FDFAF6] border border-[#DDD4C4] rounded-lg overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg flex flex-col h-full ${product.stockCount === 0 ? 'opacity-60' : ''}`}>
       <div className="block relative w-full aspect-[4/5] bg-[#EFE9DE] shrink-0 overflow-hidden" style={{ background: getGradient(product.category) }}>
+        {/* Brand letter overlay */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span
+            className="text-white/20 select-none pointer-events-none"
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 'clamp(48px, 8vw, 96px)',
+              fontWeight: 300,
+              letterSpacing: '-0.02em',
+            }}
+          >
+            {product.brand[0]}
+          </span>
+        </div>
         
         <div className="absolute top-3 left-3 flex flex-col gap-2">
           {product.isNew && <Badge variant="newArrival">New</Badge>}
@@ -33,18 +72,13 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         <button
-          onClick={(e) => {
-            e.preventDefault();
-            setIsWishlisted(!isWishlisted);
-          }}
-          className="absolute top-3 right-3 w-[32px] h-[32px] rounded-full bg-[#FDFAF6]/80 backdrop-blur flex items-center justify-center transition-transform active:scale-90 hover:bg-[#FDFAF6]"
-          aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+          onClick={toggleWishlist}
+          className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-sm shadow-sm hover:scale-110 transition-all"
+          aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
         >
-          <Heart 
-            size={18} 
-            className={`transition-all duration-300 ${
-              isWishlisted ? 'fill-[#C8963A] text-[#C8963A]' : 'text-[#6B5E4E]'
-            }`} 
+          <Heart
+            size={16}
+            className={isWishlisted ? 'fill-[#C8963A] text-[#C8963A]' : 'text-[#6B5E4E]'}
           />
         </button>
 

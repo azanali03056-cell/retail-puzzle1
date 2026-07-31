@@ -15,7 +15,7 @@ const mockBuyers = [
 export default function AdminBuyersPage() {
   const [searchTerm, setSearchTerm] = useState('')
 
-  const filteredBuyers = mockBuyers.filter(buyer => 
+  const filteredBuyers = mockBuyers.filter(buyer =>
     buyer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     buyer.email.toLowerCase().includes(searchTerm.toLowerCase())
   )
@@ -85,7 +85,7 @@ export default function AdminBuyersPage() {
                     {buyer.orders}
                   </td>
                   <td className="px-6 py-4 font-medium text-[#2D7A4F]">
-                    Rs. {buyer.spent.toLocaleString()}
+                    PKR. {buyer.spent.toLocaleString()}
                   </td>
                   <td className="px-6 py-4 text-[#6B5E4E]">
                     {new Date(buyer.joinedAt).toLocaleDateString()}

@@ -9,7 +9,7 @@ export default function AdminProductsPage() {
   const [searchTerm, setSearchTerm] = useState('')
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const filteredProducts = products.filter((product: any) => 
+  const filteredProducts = products.filter((product: any) =>
     product.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
     product.brand.toLowerCase().includes(searchTerm.toLowerCase())
   )
@@ -79,7 +79,7 @@ export default function AdminProductsPage() {
                     </div>
                   </td>
                   <td className="px-6 py-4 font-medium text-[#1A1510]">
-                    Rs. {product.price.toLocaleString()}
+                    PKR. {product.price.toLocaleString()}
                   </td>
                   <td className="px-6 py-4">
                     <span className="px-2.5 py-1 bg-[#F8F4EE] text-[#6B5E4E] text-xs font-medium rounded-full">

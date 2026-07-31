@@ -1,7 +1,6 @@
-'use client'
-
-import React, { use } from 'react';
+import React from 'react';
 import Link from 'next/link';
+import { Metadata } from 'next';
 import { PRODUCTS } from '@/lib/data/products';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -12,8 +11,47 @@ import { ProductInfo } from '@/components/product/ProductInfo';
 import { ProductTabs } from '@/components/product/ProductTabs';
 import { RelatedProducts } from '@/components/product/RelatedProducts';
 
-export default function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = use(params);
+type Props = {
+  params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata(
+  { params }: Props
+): Promise<Metadata> {
+  const slug = (await params).slug;
+  const product = PRODUCTS.find(p => p.slug === slug || p.id === slug);
+
+  if (!product) {
+    return {
+      title: 'Product Not Found | Retail Puzzle',
+      description: 'The product you are looking for does not exist.',
+    }
+  }
+
+  const images = product.image ? [product.image] : [];
+
+  const productDesc = `Buy ${product.title} by ${product.brand} on Retail Puzzle for Rs. ${product.price.toLocaleString()}.`;
+
+  return {
+    title: `${product.title} | Retail Puzzle`,
+    description: productDesc,
+    openGraph: {
+      title: product.title,
+      description: productDesc,
+      images: images.map(img => ({ url: img })),
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: product.title,
+      description: productDesc,
+      images: images.map(img => ({ url: img })),
+    }
+  }
+}
+
+export default async function ProductDetailPage({ params }: Props) {
+  const { slug } = await params;
   const product = PRODUCTS.find(p => p.slug === slug || p.id === slug);
 
   if (!product) {
@@ -30,9 +68,36 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
   }
 
   const categoryName = product.category.charAt(0).toUpperCase() + product.category.slice(1);
+  const productDesc = `Buy ${product.title} by ${product.brand} on Retail Puzzle for Rs. ${product.price.toLocaleString()}.`;
+
+  // Generate JSON-LD Schema
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.title,
+    image: product.image ? [product.image] : [],
+    description: productDesc,
+    sku: product.id,
+    brand: {
+      '@type': 'Brand',
+      name: product.brand,
+    },
+    offers: {
+      '@type': 'Offer',
+      url: `https://retail-puzzle.vercel.app/products/${product.slug || product.id}`,
+      priceCurrency: 'PKR',
+      price: product.price,
+      itemCondition: 'https://schema.org/NewCondition',
+      availability: product.stockCount > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    }
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <AnnouncementBar />
       <Header />
       <main className="min-h-screen bg-[#F8F4EE] pt-20">

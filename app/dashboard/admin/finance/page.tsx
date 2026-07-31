@@ -92,7 +92,7 @@ export default function AdminFinancePage() {
                     </div>
                   </td>
                   <td className="px-6 py-4 font-medium text-[#2D7A4F]">
-                    Rs. {request.amount.toLocaleString()}
+                    PKR. {request.amount.toLocaleString()}
                   </td>
                   <td className="px-6 py-4 text-[#6B5E4E]">
                     <div className="flex items-center gap-1.5">
@@ -118,7 +118,7 @@ export default function AdminFinancePage() {
                   </td>
                   <td className="px-6 py-4 text-right">
                     {request.status === 'pending' ? (
-                      <button 
+                      <button
                         onClick={() => setConfirmPayout(request.id)}
                         className="text-sm font-medium text-[#C8963A] hover:text-[#1A1510] transition-colors"
                       >
@@ -141,14 +141,14 @@ export default function AdminFinancePage() {
             <h3 className="font-display text-xl font-bold text-[#1A1510]">Approve Payout</h3>
             <p className="text-[#6B5E4E] mt-2 text-sm">Are you sure you want to approve this payout? The funds will be transferred to the seller&apos;s account.</p>
             <div className="flex gap-3 mt-6 justify-end">
-              <button 
-                onClick={() => setConfirmPayout(null)} 
+              <button
+                onClick={() => setConfirmPayout(null)}
                 className="px-4 py-2 border border-[#DDD4C4] rounded-lg text-sm font-medium text-[#1A1510] hover:bg-[#F8F4EE]"
               >
                 Cancel
               </button>
-              <button 
-                onClick={() => handleApprove(confirmPayout)} 
+              <button
+                onClick={() => handleApprove(confirmPayout)}
                 className="px-4 py-2 bg-[#2D7A4F] text-white rounded-lg text-sm font-medium hover:bg-[#2D7A4F]/90"
               >
                 Confirm Payout

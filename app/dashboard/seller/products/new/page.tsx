@@ -51,7 +51,7 @@ export default function NewProductPage() {
       setPreviewImage(url)
       return () => URL.revokeObjectURL(url)
     } else {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+
       setPreviewImage(null)
     }
   }, [images])
