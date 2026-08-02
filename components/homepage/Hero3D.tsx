@@ -203,16 +203,8 @@ export function Hero3D() {
             const elapsed = clock.getElapsedTime();
 
             if (!prefersReducedMotion) {
-              // Idle rotation
-              model.rotation.y += 0.01;
-              model.rotation.y += Math.sin(Date.now() * 0.001) * 0.003;
-              // Y oscillation
-              model.position.y = Math.sin(elapsed * 0.5) * 0.05;
-              // Cursor reaction (lerp, max ±15 degrees)
-              const targetRotX = mouse.y * 0.26; // ~15 degrees
-              const targetRotZ = mouse.x * 0.26;
-              model.rotation.x += (targetRotX - model.rotation.x) * 0.05;
-              model.rotation.z += (targetRotZ - model.rotation.z) * 0.05;
+              model.rotation.y = elapsed * 0.8;
+              model.position.y = Math.sin(elapsed * 0.5) * 0.1;
             }
 
             renderer.render(scene, camera);
