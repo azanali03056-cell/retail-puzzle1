@@ -204,8 +204,8 @@ export function Hero3D() {
 
             if (!prefersReducedMotion) {
               // Idle rotation
-              model.rotation.y += 0.008;
-              model.rotation.y += Math.sin(Date.now() * 0.001) * 0.002;
+              model.rotation.y += 0.01;
+              model.rotation.y += Math.sin(Date.now() * 0.001) * 0.003;
               // Y oscillation
               model.position.y = Math.sin(elapsed * 0.5) * 0.05;
               // Cursor reaction (lerp, max ±15 degrees)

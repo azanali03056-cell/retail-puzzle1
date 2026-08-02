@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Heart } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { getHomepageProducts, Product } from '@/lib/data/products';
@@ -52,12 +51,11 @@ export function TrendingNow() {
             >
               <div className={`relative aspect-[4/5] rounded-[8px] bg-gradient-to-br ${getGradient(product.category)} overflow-hidden mb-3`}>
                 {product.image ? (
-                  <Image
+                  <img
                     src={product.image}
                     alt={product.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">

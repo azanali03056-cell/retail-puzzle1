@@ -20,8 +20,8 @@ export function ProductGallery({ product }: { product: Product }) {
     }
   };
 
-  // Generate 5 identical images for the gallery as placeholders
-  const images = Array(5).fill(getGradient(product.category));
+  // If the product has an image, use it for the gallery, otherwise use gradients
+  const images = Array(5).fill(product.image || getGradient(product.category));
 
   const handleCopyLink = async () => {
     try {
@@ -35,11 +35,24 @@ export function ProductGallery({ product }: { product: Product }) {
 
   const whatsappMessage = encodeURIComponent(`Hi, I'm interested in ${product.title}`);
 
+  const hasImage = !!product.image;
+  const imageSource = product.image;
+
   return (
     <div className="flex flex-col gap-4 relative">
       {/* Main Image */}
-      <div className="group relative w-full aspect-[4/5] bg-[#EFE9DE] rounded-lg overflow-hidden cursor-zoom-in" style={{ background: images[selectedImage] }}>
-        <div className="absolute top-4 right-4 bg-[#FDFAF6]/80 backdrop-blur rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity hidden md:block">
+      <div 
+        className="group relative w-full aspect-[4/5] bg-[#EFE9DE] rounded-lg overflow-hidden cursor-zoom-in" 
+        style={!hasImage ? { background: images[selectedImage] } : undefined}
+      >
+        {hasImage && (
+          <img 
+            src={imageSource} 
+            alt={product.title} 
+            className="absolute inset-0 w-full h-full object-cover" 
+          />
+        )}
+        <div className="absolute top-4 right-4 bg-[#FDFAF6]/80 backdrop-blur rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity hidden md:block z-10">
           <ZoomIn size={20} className="text-[#1A1510]" />
         </div>
       </div>
@@ -50,9 +63,13 @@ export function ProductGallery({ product }: { product: Product }) {
           <button
             key={idx}
             onClick={() => setSelectedImage(idx)}
-            className={`w-[64px] h-[64px] rounded border overflow-hidden shrink-0 transition-all ${selectedImage === idx ? 'border-2 border-[#C8963A]' : 'border-[#DDD4C4] hover:border-[#1A1510]'}`}
+            className={`w-[64px] h-[64px] relative rounded border overflow-hidden shrink-0 transition-all ${selectedImage === idx ? 'border-2 border-[#C8963A]' : 'border-[#DDD4C4] hover:border-[#1A1510]'}`}
           >
-            <div className="w-full h-full bg-[#EFE9DE]" style={{ background: bg }}></div>
+            {hasImage ? (
+               <img src={imageSource} alt="" className="absolute inset-0 w-full h-full object-cover" />
+            ) : (
+               <div className="w-full h-full bg-[#EFE9DE]" style={{ background: bg }}></div>
+            )}
           </button>
         ))}
       </div>

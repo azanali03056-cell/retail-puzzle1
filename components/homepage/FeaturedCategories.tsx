@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Shirt, Smartphone, Sparkles, Home, Gem, ShoppingBag } from 'lucide-react';
 
 const CATEGORIES = [
@@ -10,37 +9,37 @@ const CATEGORIES = [
     name: 'Fashion',
     href: '/categories/fashion',
     icon: Shirt,
-    image: 'https://images.unsplash.com/photo-1445205170230-053b83016050',
+    image: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80',
   },
   {
     name: 'Electronics',
     href: '/categories/electronics',
     icon: Smartphone,
-    image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661',
+    image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600&q=80',
   },
   {
     name: 'Beauty',
     href: '/categories/beauty',
     icon: Sparkles,
-    image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348',
+    image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80',
   },
   {
     name: 'Home & Lifestyle',
     href: '/categories/home',
     icon: Home,
-    image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace',
+    image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80',
   },
   {
     name: 'Jewelry',
     href: '/categories/jewelry',
     icon: Gem,
-    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338',
+    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80',
   },
   {
     name: 'All Products',
     href: '/categories',
     icon: ShoppingBag,
-    image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc',
+    image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=600&q=80',
   },
 ];
 
@@ -74,12 +73,11 @@ export function FeaturedCategories() {
             >
               {/* Background Image */}
               <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
-                <Image
+                <img
                   src={cat.image}
                   alt={cat.name}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 16vw"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
                 />
               </div>
               {/* Dark gradient overlay at bottom for text legibility */}

@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Heart, MapPin, Calendar, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -19,9 +18,9 @@ const SELLER = {
 };
 
 const SELLER_PRODUCTS = [
-  { id: 301, name: 'Hand-Woven Silk Scarf', price: 4200, image: '/images/fashion.png' },
-  { id: 302, name: 'Ajrak Print Table Runner', price: 2800, image: '/images/home.png' },
-  { id: 303, name: 'Multani Craft Ceramic Set', price: 5900, image: '/images/jewelry.png' },
+  { id: 301, name: 'Hand-Woven Silk Scarf', price: 4200, image: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=400&q=80' },
+  { id: 302, name: 'Ajrak Print Table Runner', price: 2800, image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80' },
+  { id: 303, name: 'Multani Craft Ceramic Set', price: 5900, image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=400&q=80' },
 ];
 
 export function SellerSpotlight() {
@@ -101,12 +100,11 @@ export function SellerSpotlight() {
               >
                 <div className={`relative aspect-[4/5] rounded-[8px] bg-[#EFE9DE] overflow-hidden mb-3`}>
                   {product.image ? (
-                    <Image
+                    <img
                       src={product.image}
                       alt={product.name}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      sizes="(max-width: 768px) 33vw, 20vw"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center">

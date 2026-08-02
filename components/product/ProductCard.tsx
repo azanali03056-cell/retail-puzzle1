@@ -51,20 +51,28 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.slug || product.id}`} className={`group bg-[#FDFAF6] border border-[#DDD4C4] hover:border-[#C8963A]/60 rounded-xl overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_16px_36px_rgba(200,150,58,0.12)] flex flex-col h-full ${product.stockCount === 0 ? 'opacity-60' : ''}`}>
       <div className="block relative w-full aspect-[4/5] bg-[#EFE9DE] shrink-0 overflow-hidden" style={{ background: getGradient(product.category) }}>
-        {/* Brand letter overlay */}
-        <div className="absolute inset-0 flex items-center justify-center transition-transform duration-700 group-hover:scale-110">
-          <span
-            className="text-white/20 select-none pointer-events-none"
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(48px, 8vw, 96px)',
-              fontWeight: 300,
-              letterSpacing: '-0.02em',
-            }}
-          >
-            {product.brand[0]}
-          </span>
-        </div>
+        {product.image ? (
+          <img
+            src={product.image}
+            alt={product.title}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            loading="lazy"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center transition-transform duration-700 group-hover:scale-110">
+            <span
+              className="text-white/20 select-none pointer-events-none"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(48px, 8vw, 96px)',
+                fontWeight: 300,
+                letterSpacing: '-0.02em',
+              }}
+            >
+              {product.brand[0]}
+            </span>
+          </div>
+        )}
         
         <div className="absolute top-3 left-3 flex flex-col gap-2">
           {product.isNew && <Badge variant="newArrival">New</Badge>}

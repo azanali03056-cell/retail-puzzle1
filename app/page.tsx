@@ -1,4 +1,3 @@
-'use client';
 
 import dynamic from 'next/dynamic';
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar';

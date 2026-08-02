@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Heart } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { getHomepageProducts, Product } from '@/lib/data/products';
@@ -54,12 +53,11 @@ export function PremiumPicks() {
               className="group relative bg-[#FDFAF6] rounded-[12px] overflow-hidden md:row-span-2 min-h-[400px] flex flex-col justify-end"
             >
               {featured.image ? (
-                <Image
+                <img
                   src={featured.image}
                   alt={featured.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
                 />
               ) : (
                 <>
@@ -108,12 +106,11 @@ export function PremiumPicks() {
               >
                 <div className={`w-[140px] md:w-[180px] shrink-0 bg-gradient-to-br ${getGradient(product.category)} relative overflow-hidden`}>
                   {product.image ? (
-                    <Image
+                    <img
                       src={product.image}
                       alt={product.title}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
-                      sizes="(max-width: 768px) 140px, 180px"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      loading="lazy"
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center">
