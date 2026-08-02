@@ -42,8 +42,9 @@ export default function RootLayout({
       <html
         lang="en"
         className={`${cormorant.variable} ${raleway.variable} ${lato.variable}`}
+        suppressHydrationWarning
       >
-        <body className="overflow-x-hidden">
+        <body className="overflow-x-hidden" suppressHydrationWarning>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{

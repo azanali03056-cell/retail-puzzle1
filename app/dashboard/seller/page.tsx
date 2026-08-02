@@ -1,7 +1,9 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { useUser } from '@clerk/nextjs'
+import { getCustomProducts } from '@/lib/data/products'
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
@@ -22,33 +24,6 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 
-/* ───── hardcoded data ───── */
-const salesData = [
-  { day: 'Jun 1', sales: 12400 },
-  { day: 'Jun 5', sales: 8900 },
-  { day: 'Jun 10', sales: 19200 },
-  { day: 'Jun 15', sales: 14300 },
-  { day: 'Jun 20', sales: 22100 },
-  { day: 'Jun 25', sales: 18700 },
-  { day: 'Jun 30', sales: 28500 },
-]
-
-const recentOrders = [
-  { id: 'RP-20250601-0042', product: 'Embroidered Lawn Suit', city: 'Karachi', amount: 5490, status: 'Pending', action: 'Process' },
-  { id: 'RP-20250601-0039', product: 'Pashmina Shawl', city: 'Lahore', amount: 28500, status: 'Processing', action: 'Dispatch' },
-  { id: 'RP-20250531-0035', product: 'Leather Crossbody Bag', city: 'Islamabad', amount: 7850, status: 'Dispatched', action: 'Track' },
-  { id: 'RP-20250530-0028', product: 'Silk Formal Maxi', city: 'Rawalpindi', amount: 12990, status: 'Delivered', action: 'Review' },
-  { id: 'RP-20250529-0021', product: 'Hand-Woven Silk Scarf', city: 'Faisalabad', amount: 4200, status: 'Delivered', action: 'Review' },
-]
-
-const healthMetrics = [
-  { label: 'Response Rate', value: '98%' },
-  { label: 'On-time Dispatch', value: '94%' },
-  { label: 'Return Rate', value: '2%' },
-  { label: 'Review Score', value: '4.8/5' },
-  { label: 'Active Products', value: '12' },
-]
-
 const statusBadgeMap: Record<string, 'newArrival' | 'sale' | 'inStock' | 'category'> = {
   Pending: 'newArrival',
   Processing: 'sale',
@@ -68,13 +43,61 @@ function CustomTooltip({ active, payload, label }: { active?: boolean; payload?:
 }
 
 export default function SellerDashboardOverview() {
+  const { user } = useUser()
   const [chartRange, setChartRange] = useState<'7D' | '30D' | '90D'>('30D')
+  const [activeProductsCount, setActiveProductsCount] = useState(0)
+  const [revenue, setRevenue] = useState(0)
+  const [ordersCount, setOrdersCount] = useState(0)
+  const [ordersList, setOrdersList] = useState<any[]>([]) // eslint-disable-line @typescript-eslint/no-explicit-any
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const allCustom = getCustomProducts()
+      const sellerId = user?.id || 'retail-puzzle-seller-id'
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const myProducts = allCustom.filter((p: any) => p.sellerId === sellerId)
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setActiveProductsCount(myProducts.length)
+
+      // Fetch custom orders
+      const storedOrders = localStorage.getItem('rp_custom_orders')
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const myOrders = storedOrders ? JSON.parse(storedOrders).filter((o: any) => o.sellerId === sellerId) : []
+      setOrdersCount(myOrders.length)
+      setOrdersList(myOrders)
+
+      // Calculate revenue
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const totalRev = myOrders.reduce((sum: number, o: any) => sum + (o.total || 0), 0)
+      setRevenue(totalRev)
+    }
+  }, [user])
 
   const kpiCards = [
-    { label: 'Total Revenue', value: `PKR ${(284500).toLocaleString()}`, trend: '+12% from last month', icon: TrendingUp },
-    { label: 'Total Orders', value: '47', trend: '+8% from last month', icon: ShoppingCart },
-    { label: 'Active Products', value: '12', trend: '+2 this month', icon: Package },
-    { label: 'Store Rating', value: '4.8★', trend: '+0.1 from last month', icon: Star },
+    { label: 'Total Revenue', value: `PKR ${revenue.toLocaleString()}`, trend: '+0% from last month', icon: TrendingUp },
+    { label: 'Total Orders', value: ordersCount.toString(), trend: '+0% from last month', icon: ShoppingCart },
+    { label: 'Active Products', value: activeProductsCount.toString(), trend: `+${activeProductsCount} this month`, icon: Package },
+    { label: 'Store Rating', value: activeProductsCount > 0 ? '4.8★' : 'N/A', trend: 'N/A', icon: Star },
+  ]
+
+  const healthMetrics = [
+    { label: 'Response Rate', value: '100%' },
+    { label: 'On-time Dispatch', value: '100%' },
+    { label: 'Return Rate', value: '0%' },
+    { label: 'Review Score', value: activeProductsCount > 0 ? '4.8/5' : 'N/A' },
+    { label: 'Active Products', value: activeProductsCount.toString() },
+  ]
+
+  const salesData = ordersList.length > 0 ? [
+    { day: 'Today', sales: revenue }
+  ] : [
+    { day: 'Mon', sales: 0 },
+    { day: 'Tue', sales: 0 },
+    { day: 'Wed', sales: 0 },
+    { day: 'Thu', sales: 0 },
+    { day: 'Fri', sales: 0 },
+    { day: 'Sat', sales: 0 },
+    { day: 'Sun', sales: 0 },
   ]
 
   return (
@@ -172,51 +195,57 @@ export default function SellerDashboardOverview() {
             </div>
             {/* Table */}
             <div className="overflow-x-auto">
-              <table className="w-full text-left">
-                <thead>
-                  <tr className="border-b border-[#DDD4C4]">
-                    {['Order #', 'Product', 'City', 'Amount', 'Status', 'Action'].map((h) => (
-                      <th
-                        key={h}
-                        className="pb-3 font-[family-name:var(--font-heading)] font-semibold text-[10px] uppercase tracking-[0.15em] text-[#9C8E80]"
-                      >
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {recentOrders.map((order) => (
-                    <tr
-                      key={order.id}
-                      className="border-b border-[#DDD4C4]/50 last:border-0"
-                    >
-                      <td className="py-3 font-[family-name:var(--font-heading)] font-semibold text-[12px] text-[#C8963A]">
-                        {order.id}
-                      </td>
-                      <td className="py-3 font-[family-name:var(--font-body)] text-[13px] text-[#1A1510]">
-                        {order.product}
-                      </td>
-                      <td className="py-3 font-[family-name:var(--font-body)] text-[13px] text-[#6B5E4E]">
-                        {order.city}
-                      </td>
-                      <td className="py-3 font-[family-name:var(--font-heading)] font-semibold text-[13px] text-[#1A1510]">
-                        PKR {order.amount.toLocaleString()}
-                      </td>
-                      <td className="py-3">
-                        <Badge variant={statusBadgeMap[order.status] || 'category'}>
-                          {order.status}
-                        </Badge>
-                      </td>
-                      <td className="py-3">
-                        <Button variant="outline" size="sm" className="text-[10px] h-[30px] px-3">
-                          {order.action}
-                        </Button>
-                      </td>
+              {ordersList.length > 0 ? (
+                <table className="w-full text-left">
+                  <thead>
+                    <tr className="border-b border-[#DDD4C4]">
+                      {['Order #', 'Product', 'City', 'Amount', 'Status', 'Action'].map((h) => (
+                        <th
+                          key={h}
+                          className="pb-3 font-[family-name:var(--font-heading)] font-semibold text-[10px] uppercase tracking-[0.15em] text-[#9C8E80]"
+                        >
+                          {h}
+                        </th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {ordersList.map((order) => (
+                      <tr
+                        key={order.id}
+                        className="border-b border-[#DDD4C4]/50 last:border-0"
+                      >
+                        <td className="py-3 font-[family-name:var(--font-heading)] font-semibold text-[12px] text-[#C8963A]">
+                          {order.id}
+                        </td>
+                        <td className="py-3 font-[family-name:var(--font-body)] text-[13px] text-[#1A1510]">
+                          {order.product}
+                        </td>
+                        <td className="py-3 font-[family-name:var(--font-body)] text-[13px] text-[#6B5E4E]">
+                          {order.city}
+                        </td>
+                        <td className="py-3 font-[family-name:var(--font-heading)] font-semibold text-[13px] text-[#1A1510]">
+                          PKR {order.amount.toLocaleString()}
+                        </td>
+                        <td className="py-3">
+                          <Badge variant={statusBadgeMap[order.status] || 'category'}>
+                            {order.status}
+                          </Badge>
+                        </td>
+                        <td className="py-3">
+                          <Button variant="outline" size="sm" className="text-[10px] h-[30px] px-3">
+                            {order.action}
+                          </Button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <div className="text-center py-8">
+                  <p className="font-[family-name:var(--font-body)] text-[14px] text-[#6B5E4E]">No orders received yet.</p>
+                </div>
+              )}
             </div>
           </div>
 

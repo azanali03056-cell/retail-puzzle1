@@ -29,7 +29,7 @@ function HeroLoading({ showText }: { showText: boolean }) {
 
 function HeroContent() {
   return (
-    <div className="flex flex-col justify-center h-full px-6 md:px-12 lg:px-16 py-12 md:py-0">
+    <div className="flex flex-col justify-center items-center text-center md:items-start md:text-left h-full px-6 md:px-12 lg:px-16 py-12 md:py-0 w-full max-w-2xl mx-auto">
       <p className="font-[family-name:var(--font-heading)] font-semibold text-[11px] uppercase tracking-[0.2em] text-[#C8963A] mb-6">
         Pakistan&apos;s Premium Marketplace
       </p>
@@ -41,11 +41,11 @@ function HeroContent() {
         <span className="block text-[#C8963A]">Premium.</span>
       </h1>
 
-      <p className="font-[family-name:var(--font-body)] font-normal text-[18px] text-[#6B5E4E] max-w-[440px] leading-[1.65] mb-8">
+      <p className="font-[family-name:var(--font-body)] font-normal text-[18px] text-[#6B5E4E] max-w-[440px] leading-[1.65] mb-8 mx-auto md:mx-0">
         Discover fashion, electronics, beauty, and more — from verified sellers who care about quality as much as you do.
       </p>
 
-      <div className="flex flex-wrap gap-4 mb-6">
+      <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-6">
         <Link href="/categories/fashion">
           <Button variant="primary" size="lg">Shop Now</Button>
         </Link>
@@ -57,6 +57,19 @@ function HeroContent() {
       <p className="font-[family-name:var(--font-body)] font-normal text-[13px] text-[#6B5E4E]">
         10,000+ products <span className="text-[#C8963A]">·</span> Verified sellers <span className="text-[#C8963A]">·</span> Delivered across Pakistan
       </p>
+
+      {/* Trust Badges */}
+      <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-5">
+        <span className="inline-flex items-center gap-1.5 bg-[#0D0B08]/5 border border-[#DDD4C4] rounded-full px-3 py-1.5 font-[family-name:var(--font-heading)] font-semibold text-[10px] uppercase tracking-wider text-[#1A1510]">
+          💵 Cash on Delivery
+        </span>
+        <span className="inline-flex items-center gap-1.5 bg-[#0D0B08]/5 border border-[#DDD4C4] rounded-full px-3 py-1.5 font-[family-name:var(--font-heading)] font-semibold text-[10px] uppercase tracking-wider text-[#1A1510]">
+          ✅ 100% Authentic
+        </span>
+        <span className="inline-flex items-center gap-1.5 bg-[#0D0B08]/5 border border-[#DDD4C4] rounded-full px-3 py-1.5 font-[family-name:var(--font-heading)] font-semibold text-[10px] uppercase tracking-wider text-[#1A1510]">
+          🔄 7-Day Returns
+        </span>
+      </div>
     </div>
   );
 }
@@ -283,14 +296,15 @@ export function Hero3D() {
   }, [useCanvas, initThreeJS]);
 
   return (
-    <section ref={heroRef} className="relative min-h-screen bg-[#F8F4EE] flex flex-col md:flex-row">
-      {/* Left: Hero Content */}
-      <div className="w-full md:w-[40%] flex items-center z-10 pt-[104px] md:pt-0">
-        <HeroContent />
-      </div>
+    <section ref={heroRef} className="relative min-h-screen bg-[#F8F4EE] flex justify-center">
+      <div className="flex flex-col md:flex-row w-full max-w-[1440px] mx-auto relative">
+        {/* Left: Hero Content */}
+        <div className="w-full md:w-[40%] flex items-center z-10 pt-[104px] md:pt-0">
+          <HeroContent />
+        </div>
 
-      {/* Right: 3D Canvas or Fallback */}
-      <div className="relative w-full md:w-[60%] min-h-[50vh] md:min-h-screen flex items-center justify-center overflow-hidden">
+        {/* Right: 3D Canvas or Fallback */}
+        <div className="relative w-full md:w-[60%] min-h-[50vh] md:min-h-screen flex items-center justify-center overflow-hidden">
         {useCanvas ? (
           <>
             {loading && <HeroLoading showText={showLoadingText} />}
@@ -309,6 +323,7 @@ export function Hero3D() {
             </div>
           </div>
         )}
+      </div>
       </div>
     </section>
   );

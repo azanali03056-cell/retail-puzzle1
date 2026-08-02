@@ -19,7 +19,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    'inline-flex items-center justify-center font-[family-name:var(--font-heading)] font-bold uppercase text-[11px] sm:text-[12px] tracking-[0.15em] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#C8963A] focus:ring-offset-2 focus:ring-offset-[#F8F4EE]';
+    'inline-flex items-center justify-center font-[family-name:var(--font-heading)] font-bold uppercase text-[11px] sm:text-[12px] tracking-[0.15em] transition-all duration-300 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#C8963A] focus:ring-offset-2 focus:ring-offset-[#F8F4EE] shadow-sm';
 
   const radiusStyles = variant === 'icon' ? 'rounded-full' : 'rounded-[4px]';
 

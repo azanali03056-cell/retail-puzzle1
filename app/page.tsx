@@ -11,6 +11,7 @@ import { PremiumPicks } from '@/components/homepage/PremiumPicks';
 import { TrendingNow } from '@/components/homepage/TrendingNow';
 import { SellerSpotlight } from '@/components/homepage/SellerSpotlight';
 import { TrustSignals } from '@/components/homepage/TrustSignals';
+import { SellerCTA } from '@/components/homepage/SellerCTA';
 import { Newsletter } from '@/components/homepage/Newsletter';
 
 const Hero3D = dynamic(
@@ -45,6 +46,7 @@ export default function Home() {
         <TrendingNow />
         <SellerSpotlight />
         <TrustSignals />
+        <SellerCTA />
         <Newsletter />
       </main>
       <Footer />

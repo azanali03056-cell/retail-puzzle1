@@ -5,39 +5,41 @@ import { ShieldCheck, CreditCard, RotateCcw, Headphones } from 'lucide-react';
 
 const SIGNALS = [
   {
-    icon: ShieldCheck,
-    title: 'Trusted Sellers Only',
-    description: 'Every seller is reviewed and held to our premium standard.',
+    icon: CreditCard,
+    title: 'Cash on Delivery',
+    description: 'Pay when you receive. COD available across all of Pakistan — zero risk.',
   },
   {
-    icon: CreditCard,
-    title: 'Pay with Confidence',
-    description: 'JazzCash, EasyPaisa, and COD — all secured and buyer-protected.',
+    icon: ShieldCheck,
+    title: '100% Authentic',
+    description: 'Every seller is verified. Every product is genuine. Guaranteed.',
   },
   {
     icon: RotateCcw,
-    title: 'Hassle-Free Returns',
-    description: '7-day return window on eligible products.',
+    title: '7-Day Returns',
+    description: 'Not satisfied? Return within 7 days for a full refund. No questions asked.',
   },
   {
     icon: Headphones,
-    title: "We're Always Here",
-    description: 'Questions? Our team responds within 2 hours — every day of the week.',
+    title: 'WhatsApp Support',
+    description: 'Message any seller directly on WhatsApp. We respond within 2 hours.',
   },
 ];
 
 export function TrustSignals() {
   return (
-    <section className="bg-[#0D0B08] py-14 md:py-16 px-6 md:px-8">
+    <section className="bg-[#0D0B08] py-16 md:py-20 px-6 md:px-8 border-y border-[#C8963A]/20">
       <div className="max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8">
           {SIGNALS.map((signal) => (
-            <div key={signal.title} className="flex flex-col items-center text-center md:items-start md:text-left">
-              <signal.icon size={32} className="text-[#C8963A] mb-4" />
-              <h3 className="font-[family-name:var(--font-heading)] font-bold text-[14px] uppercase tracking-[0.1em] text-white mb-2">
+            <div key={signal.title} className="flex flex-col items-center text-center p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-[#C8963A]/40 transition-all duration-300">
+              <div className="w-14 h-14 rounded-full bg-[#C8963A]/10 border border-[#C8963A]/30 flex items-center justify-center mb-5 text-[#C8963A]">
+                <signal.icon size={26} />
+              </div>
+              <h3 className="font-[family-name:var(--font-heading)] font-bold text-[13px] uppercase tracking-[0.15em] text-white mb-2">
                 {signal.title}
               </h3>
-              <p className="font-[family-name:var(--font-body)] font-normal text-[14px] text-white/60 leading-relaxed">
+              <p className="font-[family-name:var(--font-body)] font-normal text-[14px] text-white/60 leading-relaxed max-w-xs">
                 {signal.description}
               </p>
             </div>

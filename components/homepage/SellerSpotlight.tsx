@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Heart, MapPin, Calendar, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -18,18 +19,26 @@ const SELLER = {
 };
 
 const SELLER_PRODUCTS = [
-  { id: 301, name: 'Hand-Woven Silk Scarf', price: 4200, gradient: 'from-[#1A1208] to-[#4A3520]' },
-  { id: 302, name: 'Ajrak Print Table Runner', price: 2800, gradient: 'from-[#2C1810] to-[#6B3A2A]' },
-  { id: 303, name: 'Multani Craft Ceramic Set', price: 5900, gradient: 'from-[#0D0B08] to-[#2A2520]' },
+  { id: 301, name: 'Hand-Woven Silk Scarf', price: 4200, image: '/images/fashion.png' },
+  { id: 302, name: 'Ajrak Print Table Runner', price: 2800, image: '/images/home.png' },
+  { id: 303, name: 'Multani Craft Ceramic Set', price: 5900, image: '/images/jewelry.png' },
 ];
 
 export function SellerSpotlight() {
   return (
     <section className="bg-[#F8F4EE] py-16 md:py-24 px-6 md:px-8">
       <div className="max-w-[1440px] mx-auto">
-        <h2 className="font-[family-name:var(--font-display)] font-medium text-[32px] md:text-[40px] text-[#0D0B08] mb-10 md:mb-14">
-          Meet the Maker
-        </h2>
+        <div className="mb-12 md:mb-16 flex flex-col items-start text-left max-w-[1440px] w-full mx-auto">
+          <span className="font-[family-name:var(--font-heading)] font-semibold text-[11px] uppercase tracking-[0.2em] text-[#C8963A] mb-3 block">
+            Featured Artisan
+          </span>
+          <h2 className="font-[family-name:var(--font-display)] font-light text-[36px] md:text-[44px] text-[#0D0B08] leading-tight mb-3">
+            Meet the <span className="text-[#C8963A]">Maker</span>
+          </h2>
+          <p className="font-[family-name:var(--font-body)] font-normal text-[16px] text-[#6B5E4E] leading-relaxed max-w-2xl">
+            Discover the stories and authentic craftsmanship behind Pakistan&apos;s finest independent sellers.
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-10">
           {/* Seller Card */}
@@ -90,12 +99,22 @@ export function SellerSpotlight() {
                 href={`/products/${product.id}`}
                 className="group"
               >
-                <div className={`relative aspect-[4/5] rounded-[8px] bg-gradient-to-br ${product.gradient} overflow-hidden mb-3`}>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="font-[family-name:var(--font-display)] text-[48px] text-white/10 select-none">
-                      O
-                    </span>
-                  </div>
+                <div className={`relative aspect-[4/5] rounded-[8px] bg-[#EFE9DE] overflow-hidden mb-3`}>
+                  {product.image ? (
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 33vw, 20vw"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="font-[family-name:var(--font-display)] text-[48px] text-white/10 select-none">
+                        O
+                      </span>
+                    </div>
+                  )}
                   <button
                     className="absolute top-3 right-3 w-[32px] h-[32px] rounded-full bg-white/90 flex items-center justify-center text-[#6B5E4E] hover:text-[#C43B3B] transition-colors duration-200 z-10"
                     onClick={(e) => e.preventDefault()}

@@ -141,6 +141,35 @@ export default function SellerSignupPage() {
       {/* MAIN CONTENT */}
       <main className="max-w-3xl mx-auto px-4 pt-12 pb-24 md:pt-16">
         {step === 1 && (
+          <div className="mb-12 text-center">
+            <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl text-[#1A1510] mb-4">
+              Start Selling on Pakistan&apos;s Premium Marketplace
+            </h1>
+            <p className="font-[family-name:var(--font-body)] text-lg text-[#6B5E4E] mb-8 max-w-2xl mx-auto">
+              Zero upfront fees. Live in 5 minutes. Reach thousands of premium buyers who appreciate authenticity.
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+              <div className="bg-[#FDFAF6] border border-[#DDD4C4] rounded-lg p-4">
+                <div className="font-[family-name:var(--font-display)] text-2xl text-[#C8963A] mb-1">95%</div>
+                <div className="font-[family-name:var(--font-heading)] text-xs uppercase tracking-wider text-[#9C8E80]">Payouts</div>
+              </div>
+              <div className="bg-[#FDFAF6] border border-[#DDD4C4] rounded-lg p-4">
+                <div className="font-[family-name:var(--font-display)] text-2xl text-[#C8963A] mb-1">3-5</div>
+                <div className="font-[family-name:var(--font-heading)] text-xs uppercase tracking-wider text-[#9C8E80]">Day Payouts</div>
+              </div>
+              <div className="bg-[#FDFAF6] border border-[#DDD4C4] rounded-lg p-4">
+                <div className="font-[family-name:var(--font-display)] text-2xl text-[#C8963A] mb-1">Zero</div>
+                <div className="font-[family-name:var(--font-heading)] text-xs uppercase tracking-wider text-[#9C8E80]">Monthly Fees</div>
+              </div>
+              <div className="bg-[#FDFAF6] border border-[#DDD4C4] rounded-lg p-4">
+                <div className="font-[family-name:var(--font-display)] text-2xl text-[#C8963A] mb-1">100%</div>
+                <div className="font-[family-name:var(--font-heading)] text-xs uppercase tracking-wider text-[#9C8E80]">Premium</div>
+              </div>
+            </div>
+            <div className="h-px bg-[#DDD4C4] w-full max-w-xl mx-auto mb-12" />
+          </div>
+        )}
+        {step === 1 && (
           <StepAccount 
             onNext={handleNextToBusiness} 
             isSignedIn={!!isSignedIn} 

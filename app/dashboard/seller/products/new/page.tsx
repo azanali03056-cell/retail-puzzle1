@@ -1,6 +1,8 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
+import { useUser } from '@clerk/nextjs'
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader'
 import { Button } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
@@ -14,8 +16,11 @@ import { PricingSection } from '@/components/product/upload/PricingSection'
 import { VariantsSection, Variant } from '@/components/product/upload/VariantsSection'
 import { SEOSection } from '@/components/product/upload/SEOSection'
 import { GeminiKeyManager, useGeminiKey } from '@/components/seller/GeminiKeyManager'
+import { saveCustomProduct } from '@/lib/data/products'
 
 export default function NewProductPage() {
+  const router = useRouter()
+  const { user } = useUser()
   const { toast } = useToast()
   const { hasKey: hasGeminiKey } = useGeminiKey()
   const [showGeminiModal, setShowGeminiModal] = useState(false)
@@ -130,16 +135,54 @@ export default function NewProductPage() {
   }
 
   const handleSave = async (status: string) => {
+    if (!formData.title || !formData.price) {
+      toast({
+        title: 'Error',
+        description: 'Please fill in the product title and price.',
+        variant: 'error',
+      })
+      return
+    }
+
     setIsSaving(true)
     // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500))
+    await new Promise(resolve => setTimeout(resolve, 1200))
+    
+    const newProduct = {
+      id: Date.now().toString(),
+      title: formData.title,
+      brand: user?.fullName || 'Retail Puzzle',
+      price: parseFloat(formData.price) || 0,
+      comparePrice: formData.comparePrice ? parseFloat(formData.comparePrice) : undefined,
+      category: formData.category || 'fashion',
+      slug: formData.slug || formData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      rating: 5.0,
+      reviewCount: 0,
+      isNew: true,
+      isSale: formData.comparePrice ? true : false,
+      inStock: true,
+      stockCount: 10,
+      storeSlug: (user?.fullName || 'Retail Puzzle').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      sellerId: user?.id || 'retail-puzzle-seller-id',
+    }
+
+    // Save product to localStorage
+    if (typeof window !== 'undefined') {
+      saveCustomProduct(newProduct)
+    }
+
     setFormData(prev => ({ ...prev, status }))
     setIsSaving(false)
     toast({
       title: 'Success',
-      description: `Product ${status === 'active' ? 'published' : 'saved as draft'}.`,
+      description: `Product "${formData.title}" ${status === 'active' ? 'published' : 'saved as draft'} successfully.`,
       variant: 'success'
     })
+    
+    // Redirect to products list
+    setTimeout(() => {
+      router.push('/dashboard/seller/products')
+    }, 1000)
   }
 
   // Generate a dynamic gradient background for the preview card based on category

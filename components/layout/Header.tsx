@@ -46,8 +46,8 @@ export function Header() {
     <>
       <header
         className={`
-          fixed top-0 left-0 right-0 z-40 bg-[#0D0B08] transition-shadow duration-300
-          ${scrolled ? 'shadow-[0_4px_20px_rgba(0,0,0,0.3)]' : ''}
+          fixed top-0 left-0 right-0 z-40 bg-[#0D0B08]/90 backdrop-blur-md border-b border-[#C8963A]/20 transition-all duration-300
+          ${scrolled ? 'shadow-[0_8px_30px_rgba(0,0,0,0.4)] border-b-[#C8963A]/40' : ''}
         `}
       >
         <div className="flex items-center justify-between h-[64px] md:h-[72px] px-4 md:px-8 max-w-[1440px] mx-auto">
@@ -124,9 +124,9 @@ export function Header() {
                 </button>
               )}
             </form>
-            <button className="hidden md:flex w-[40px] h-[40px] rounded-full items-center justify-center text-white/65 hover:text-[#C8963A] hover:bg-white/5 transition-all duration-200">
+            <Link href="/account/wishlist" className="hidden md:flex w-[40px] h-[40px] rounded-full items-center justify-center text-white/65 hover:text-[#C8963A] hover:bg-white/5 transition-all duration-200" aria-label="Wishlist">
               <Heart size={20} />
-            </button>
+            </Link>
             <button
               onClick={() => setCartOpen(true)}
               className="relative w-[40px] h-[40px] rounded-full flex items-center justify-center text-white/65 hover:text-[#C8963A] hover:bg-white/5 transition-all duration-200"

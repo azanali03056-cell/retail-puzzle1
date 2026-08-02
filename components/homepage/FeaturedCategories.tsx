@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Shirt, Smartphone, Sparkles, Home, Gem, ShoppingBag } from 'lucide-react';
 
 const CATEGORIES = [
@@ -9,37 +10,37 @@ const CATEGORIES = [
     name: 'Fashion',
     href: '/categories/fashion',
     icon: Shirt,
-    gradient: 'linear-gradient(135deg, #2C1810, #6B3A2A)',
+    image: 'https://images.unsplash.com/photo-1445205170230-053b83016050',
   },
   {
     name: 'Electronics',
     href: '/categories/electronics',
     icon: Smartphone,
-    gradient: 'linear-gradient(135deg, #0D1B2A, #1B3A5C)',
+    image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661',
   },
   {
     name: 'Beauty',
     href: '/categories/beauty',
     icon: Sparkles,
-    gradient: 'linear-gradient(135deg, #2D1520, #6B2D45)',
+    image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348',
   },
   {
     name: 'Home & Lifestyle',
     href: '/categories/home',
     icon: Home,
-    gradient: 'linear-gradient(135deg, #1A1F0D, #3D4A1F)',
+    image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace',
   },
   {
     name: 'Jewelry',
     href: '/categories/jewelry',
     icon: Gem,
-    gradient: 'linear-gradient(135deg, #1A1208, #4A3520)',
+    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338',
   },
   {
     name: 'All Products',
     href: '/categories',
     icon: ShoppingBag,
-    gradient: 'linear-gradient(135deg, #0D0B08, #2A2520)',
+    image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc',
   },
 ];
 
@@ -47,12 +48,15 @@ export function FeaturedCategories() {
   return (
     <section className="bg-[#EFE9DE] py-16 md:py-24 px-6 md:px-8">
       <div className="max-w-[1440px] mx-auto">
-        <div className="mb-10 md:mb-14">
-          <h2 className="font-[family-name:var(--font-display)] font-medium text-[32px] md:text-[40px] text-[#0D0B08] mb-3">
-            Shop by Category
+        <div className="mb-12 md:mb-16 flex flex-col items-start text-left max-w-[1440px] w-full mx-auto">
+          <span className="font-[family-name:var(--font-heading)] font-semibold text-[11px] uppercase tracking-[0.2em] text-[#C8963A] mb-3 block">
+            Curated Collections
+          </span>
+          <h2 className="font-[family-name:var(--font-display)] font-light text-[36px] md:text-[44px] text-[#0D0B08] leading-tight mb-3">
+            Shop by <span className="text-[#C8963A]">Category</span>
           </h2>
-          <p className="font-[family-name:var(--font-body)] font-normal text-[16px] text-[#6B5E4E] max-w-lg">
-            Find exactly what you want across fashion, tech, beauty, home, and jewelry.
+          <p className="font-[family-name:var(--font-body)] font-normal text-[16px] text-[#6B5E4E] leading-relaxed max-w-2xl">
+            Find authentic fashion, tech, beauty, home decor, and fine jewelry from Pakistan&apos;s most trusted sellers.
           </p>
         </div>
 
@@ -68,13 +72,18 @@ export function FeaturedCategories() {
               "
               style={{ aspectRatio: '1 / 1.2' }}
             >
-              {/* Gradient Background */}
-              <div
-                className="absolute inset-0 transition-transform duration-500 group-hover:scale-105"
-                style={{ background: cat.gradient }}
-              />
-              {/* Dark gradient overlay at bottom */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              {/* Background Image */}
+              <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
+                <Image
+                  src={cat.image}
+                  alt={cat.name}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 16vw"
+                />
+              </div>
+              {/* Dark gradient overlay at bottom for text legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               {/* Amber border on hover */}
               <div className="absolute inset-0 rounded-[8px] border-2 border-transparent group-hover:border-[#C8963A] transition-colors duration-300 z-10" />
               {/* Icon */}

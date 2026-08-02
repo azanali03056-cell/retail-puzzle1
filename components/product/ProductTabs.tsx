@@ -6,6 +6,47 @@ import { Tabs, TabItem } from '@/components/ui/Tabs';
 import { RatingStars } from '@/components/ui/RatingStars';
 import { Button } from '@/components/ui/Button';
 
+const REVIEW_POOL = {
+  fashion: [
+    { name: 'Sana A.', rating: 5, date: 'January 8, 2025', text: 'The fabric quality is stunning — exactly as pictured. I wore it to an event and received so many compliments. Delivered to Lahore in 3 days with premium packaging.' },
+    { name: 'Hina R.', rating: 5, date: 'December 22, 2024', text: 'I was hesitant ordering clothes online but the fit is perfect! The stitching is neat and the colors are vibrant even after washing. Highly recommend.' },
+    { name: 'Ali Hassan', rating: 4, date: 'November 15, 2024', text: 'Bought this for my wife and she loved it. The material feels very luxurious. Only giving 4 stars because delivery took an extra day. Otherwise excellent.' },
+  ],
+  electronics: [
+    { name: 'Usman T.', rating: 5, date: 'January 5, 2025', text: 'Works flawlessly right out of the box. Build quality is premium and it came with all accessories. Genuine product — I verified the serial number myself.' },
+    { name: 'Bilal K.', rating: 4, date: 'December 18, 2024', text: 'Great product for the price. Performance is excellent and battery life is impressive. Packaging was secure and delivery to Rawalpindi was on time.' },
+    { name: 'Zainab M.', rating: 5, date: 'November 28, 2024', text: 'I was worried about buying electronics online but Retail Puzzle delivered the real deal. 100% authentic with warranty card included. Very happy!' },
+  ],
+  beauty: [
+    { name: 'Ayesha N.', rating: 5, date: 'January 10, 2025', text: 'This product is amazing! My skin feels so much better after just one week. The packaging is beautiful and it arrived sealed — definitely genuine.' },
+    { name: 'Fatima K.', rating: 5, date: 'December 30, 2024', text: 'I have been looking for this brand everywhere and finally found it on Retail Puzzle. Authentic product with proper expiry date. Will order more.' },
+    { name: 'Rabia S.', rating: 4, date: 'December 5, 2024', text: 'Good product, exactly as described. The texture and fragrance are lovely. Delivered carefully in bubble wrap. Only wish they had more shades available.' },
+  ],
+  home: [
+    { name: 'Ahmed W.', rating: 5, date: 'January 12, 2025', text: 'This piece looks even better in person than in the photos. The craftsmanship is superb and it fits perfectly in our living room. Excellent quality.' },
+    { name: 'Maira J.', rating: 5, date: 'December 20, 2024', text: 'Bought this for our new apartment and it has transformed the space. The finishing is very premium. Delivered safely with extra protective packaging.' },
+    { name: 'Hassan G.', rating: 4, date: 'November 22, 2024', text: 'Very good product. The design matches our interior perfectly. Customer support was helpful when I had questions about dimensions. Recommended.' },
+  ],
+  jewelry: [
+    { name: 'Nadia F.', rating: 5, date: 'January 15, 2025', text: 'Absolutely gorgeous piece! The craftsmanship is exquisite and it looks even more beautiful in person. Came in a lovely gift box. My mother loved it.' },
+    { name: 'Saima R.', rating: 5, date: 'December 28, 2024', text: 'I was skeptical buying jewelry online but this exceeded all expectations. The quality is clearly premium and it feels substantial. Worth every rupee.' },
+    { name: 'Kamran A.', rating: 4, date: 'December 10, 2024', text: 'Bought this as an anniversary gift. The design is elegant and the finish is flawless. Delivery was prompt and the packaging was gift-ready.' },
+  ],
+};
+
+const DEFAULT_REVIEWS = [
+  { name: 'Fatima Z.', rating: 5, date: 'January 8, 2025', text: 'Absolutely love this! The quality is exactly as shown in the pictures. Delivery was fast to Islamabad and packaging was premium. Will definitely order again.' },
+  { name: 'Ali Raza', rating: 4, date: 'December 22, 2024', text: 'Good product overall. The finishing is great. Giving it 4 stars only because the delivery was delayed by a day. Otherwise highly recommended.' },
+  { name: 'Ayesha M.', rating: 5, date: 'November 15, 2024', text: 'I bought this as a gift and it was a hit! The quality feels very luxurious. Customer service was also very responsive on WhatsApp.' },
+];
+
+function getReviewsForProduct(product: Product) {
+  const categoryReviews = REVIEW_POOL[product.category as keyof typeof REVIEW_POOL] || DEFAULT_REVIEWS;
+  // Rotate the reviews based on product id so different products show slightly different order
+  const offset = (parseInt(product.id, 10) || 0) % categoryReviews.length;
+  return [...categoryReviews.slice(offset), ...categoryReviews.slice(0, offset)];
+}
+
 export function ProductTabs({ product }: { product: Product }) {
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [hoverRating, setHoverRating] = useState(0);
@@ -120,12 +161,7 @@ export function ProductTabs({ product }: { product: Product }) {
 
       {/* Right: Reviews List */}
       <div className="w-full md:w-2/3 space-y-6">
-        {[
-          { name: 'Fatima Z.', rating: 5, date: 'October 12, 2023', text: 'Absolutely love this! The quality is exactly as shown in the pictures. Delivery was fast to Islamabad and packaging was premium. Will definitely order again.' },
-          { name: 'Ali Raza', rating: 4, date: 'September 28, 2023', text: 'Good product overall. The finishing is great and it fits perfectly. Giving it 4 stars only because the delivery was delayed by a day. Otherwise highly recommended.' },
-          { name: 'Ayesha M.', rating: 5, date: 'September 15, 2023', text: 'I bought this as a gift for my sister and she was thrilled! The material feels very luxurious. Customer service was also very responsive when I asked for size guidance.' },
-          { name: 'Usman K.', rating: 5, date: 'August 02, 2023', text: '100% authentic product. I was a bit skeptical buying online but Retail Puzzle always delivers quality. Very satisfied with my purchase.' }
-        ].map((rev, idx) => (
+        {getReviewsForProduct(product).map((rev, idx) => (
           <div key={idx} className="bg-[#FDFAF6] border border-[#DDD4C4] rounded-lg p-5">
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-center gap-3">

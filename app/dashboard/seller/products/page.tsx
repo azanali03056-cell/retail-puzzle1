@@ -1,11 +1,12 @@
 'use client'
 
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
+import { useUser } from '@clerk/nextjs'
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import { PRODUCTS } from '@/lib/data/products'
+import { Product, getCustomProducts } from '@/lib/data/products'
 import { Search, Pencil, Trash2, ToggleLeft, ToggleRight } from 'lucide-react'
 
 type StatusFilter = 'all' | 'active' | 'inactive' | 'draft'
@@ -26,12 +27,20 @@ const statusBadgeMap: Record<string, 'inStock' | 'outOfStock' | 'lowStock'> = {
 }
 
 export default function ProductsPage() {
+  const { user } = useUser()
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [categoryFilter, setCategoryFilter] = useState('All')
+  const [products, setProducts] = useState<Product[]>([])
 
-  // Show ALL products for demo purposes
-  const products = PRODUCTS
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const allCustom = getCustomProducts()
+      const sellerId = user?.id || 'retail-puzzle-seller-id'
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setProducts(allCustom.filter((p: Product) => p.sellerId === sellerId))
+    }
+  }, [user])
 
   const filtered = useMemo(() => {
     return products.filter((p) => {
