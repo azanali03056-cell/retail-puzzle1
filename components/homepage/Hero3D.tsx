@@ -195,21 +195,15 @@ export function Hero3D() {
           const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
           // Animation loop
-          const clock = new THREE.Clock();
-          let frameId: number;
-
-          const animate = () => {
-            frameId = requestAnimationFrame(animate);
-            const elapsed = clock.getElapsedTime();
-
-            if (!prefersReducedMotion) {
-              model.rotation.y = elapsed * 0.8;
-              model.position.y = Math.sin(elapsed * 0.5) * 0.1;
+          let animFrameId: number;
+          const tick = () => {
+            animFrameId = requestAnimationFrame(tick);
+            if (model) {
+              model.rotation.y += 0.008;
             }
-
             renderer.render(scene, camera);
           };
-          animate();
+          tick();
 
           // GSAP ScrollTrigger
           if (heroRef.current && !prefersReducedMotion) {
@@ -250,7 +244,7 @@ export function Hero3D() {
 
           // Cleanup
           cleanupRef.current = () => {
-            cancelAnimationFrame(frameId);
+            cancelAnimationFrame(animFrameId);
             window.removeEventListener('mousemove', handleMouseMove);
             window.removeEventListener('resize', handleResize);
             ScrollTrigger.getAll().forEach((t) => t.kill());
