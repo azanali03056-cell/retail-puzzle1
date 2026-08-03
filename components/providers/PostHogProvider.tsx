@@ -8,11 +8,14 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
+    const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
     if (
       typeof window !== 'undefined' &&
-      process.env.NEXT_PUBLIC_POSTHOG_KEY
+      key &&
+      key !== 'phc_your_key_here' &&
+      key.startsWith('phc_')
     ) {
-      posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
+      posthog.init(key, {
         api_host:
           process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
         capture_pageview: false,
@@ -25,7 +28,13 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
 
   // Track page views on route change
   useEffect(() => {
-    if (typeof window !== 'undefined' && process.env.NEXT_PUBLIC_POSTHOG_KEY) {
+    const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+    if (
+      typeof window !== 'undefined' &&
+      key &&
+      key !== 'phc_your_key_here' &&
+      key.startsWith('phc_')
+    ) {
       posthog.capture('$pageview', { $current_url: window.location.href });
     }
   }, [pathname]);
