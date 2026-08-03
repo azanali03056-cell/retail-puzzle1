@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { ClerkProvider } from '@clerk/nextjs'
 import { Cormorant_Garamond, Raleway, Lato } from 'next/font/google'
 import { ToastProvider } from '@/components/ui/Toast'
+import { PostHogProvider } from '@/components/providers/PostHogProvider'
 import '../styles/globals.css'
 
 const cormorant = Cormorant_Garamond({
@@ -76,9 +77,11 @@ export default function RootLayout({
           />
         </head>
         <body className="overflow-x-hidden" suppressHydrationWarning>
-          <ToastProvider>
-            {children}
-          </ToastProvider>
+          <PostHogProvider>
+            <ToastProvider>
+              {children}
+            </ToastProvider>
+          </PostHogProvider>
         </body>
       </html>
     </ClerkProvider>
