@@ -22,7 +22,7 @@ export const BuyerWelcomeEmail = ({
           <Section style={{ padding: '32px' }}>
             <div style={{ textAlign: 'center', marginBottom: '32px' }}>
               <Text style={{ fontFamily: fonts.display, color: colors.amber, fontSize: '28px', fontWeight: 'bold', margin: '0 0 16px' }}>
-                Welcome to Retail Puzzle, {buyerName}!
+                Welcome to Luxiq, {buyerName}!
               </Text>
               <Text style={{ fontFamily: fonts.body, color: colors.text, fontSize: '16px', margin: 0, lineHeight: '1.5' }}>
                 Discover premium products from verified sellers across Pakistan. We are thrilled to have you join our exclusive marketplace.

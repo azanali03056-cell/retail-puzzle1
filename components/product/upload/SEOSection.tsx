@@ -87,10 +87,10 @@ export function SEOSection({ metaTitle, metaDescription, slug, onChange }: SEOSe
             </label>
             <div className="bg-white border border-[#DDD4C4] rounded-lg p-4 font-sans">
               <div className="text-[12px] text-[#202124] mb-1 truncate">
-                retailpuzzle.pk › products › {slug || 'product-slug'}
+                luxiq.com › products › {slug || 'product-slug'}
               </div>
               <div className="text-[18px] text-[#1a0dab] truncate hover:underline cursor-pointer">
-                {metaTitle || 'Product Title — Retail Puzzle'}
+                {metaTitle || 'Product Title — Luxiq'}
               </div>
               <div className="text-[14px] text-[#4d5156] mt-1 line-clamp-2">
                 {metaDescription || 'Detailed product description will appear here in search results. Make it compelling to attract buyers.'}

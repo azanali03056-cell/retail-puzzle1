@@ -89,7 +89,7 @@ export default function AdminContentPage() {
               
               {/* Preview Header */}
               <div className="h-14 border-b flex items-center px-6 justify-between">
-                <div className="font-display font-bold text-lg tracking-widest">RETAIL PUZZLE</div>
+                <div className="font-display font-bold text-lg tracking-widest">Luxiq</div>
                 <div className="flex gap-4 text-xs font-medium text-[#1A1510]">
                   <span>NEW ARRIVALS</span>
                   <span>BRANDS</span>

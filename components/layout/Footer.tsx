@@ -118,7 +118,7 @@ export function Footer() {
         {/* Legal Bar */}
         <div className="pt-6 border-t border-white/8 flex flex-col md:flex-row items-center justify-between gap-3">
           <p className="font-[family-name:var(--font-body)] font-normal text-[13px] text-white/35">
-            © 2026 Retail Puzzle. All rights reserved.
+            © 2026 Luxiq. All rights reserved.
           </p>
           <p className="font-[family-name:var(--font-body)] text-[13px] text-white/35">
             Made with ❤️ in Pakistan

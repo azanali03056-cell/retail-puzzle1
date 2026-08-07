@@ -3,7 +3,7 @@ import { PRODUCTS } from '@/lib/data/products'
 import { SELLERS } from '@/lib/data/sellers'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://retail-puzzle.vercel.app'
+    const baseUrl = 'https://luxiq.vercel.app'
 
     const productUrls: MetadataRoute.Sitemap = PRODUCTS.map((product) => ({
       url: `${baseUrl}/products/${product.slug || product.id}`,

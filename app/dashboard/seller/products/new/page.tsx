@@ -80,7 +80,7 @@ export default function NewProductPage() {
     if (!aiSummary.trim()) return
 
     // Always read fresh from localStorage in case it was just removed (Test 5)
-    const currentKey = localStorage.getItem('rp_gemini_key')
+    const currentKey = localStorage.getItem('lxq_gemini_key')
 
     if (!currentKey) {
       toast({ 
@@ -151,7 +151,7 @@ export default function NewProductPage() {
     const newProduct = {
       id: Date.now().toString(),
       title: formData.title,
-      brand: user?.fullName || 'Retail Puzzle',
+      brand: user?.fullName || 'Luxiq',
       price: parseFloat(formData.price) || 0,
       comparePrice: formData.comparePrice ? parseFloat(formData.comparePrice) : undefined,
       category: formData.category || 'fashion',
@@ -162,8 +162,8 @@ export default function NewProductPage() {
       isSale: formData.comparePrice ? true : false,
       inStock: true,
       stockCount: 10,
-      storeSlug: (user?.fullName || 'Retail Puzzle').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      sellerId: user?.id || 'retail-puzzle-seller-id',
+      storeSlug: (user?.fullName || 'Luxiq').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      sellerId: user?.id || 'luxiq-seller-id',
     }
 
     // Save product to localStorage

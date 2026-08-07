@@ -18,7 +18,7 @@ export interface CartState {
   itemCount: number
 }
 
-const CART_KEY = 'rp_cart'
+const CART_KEY = 'lxq_cart'
 
 function computeState(items: CartItem[]): CartState {
   return {

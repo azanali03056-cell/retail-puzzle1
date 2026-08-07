@@ -22,7 +22,7 @@ export interface Address {
   isDefault: boolean
 }
 
-const ADDRESSES_KEY = 'rp_addresses'
+const ADDRESSES_KEY = 'lxq_addresses'
 
 const PROVINCES = [
   { value: 'Punjab', label: 'Punjab' },

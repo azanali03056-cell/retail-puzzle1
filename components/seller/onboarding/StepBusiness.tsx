@@ -69,7 +69,7 @@ export function StepBusiness({ onNext, onBack, defaultValues }: StepBusinessProp
           />
           {errors.storeName && <p className="mt-1 text-xs text-[#C43B3B]">{errors.storeName.message}</p>}
           <p className="mt-1.5 font-[family-name:var(--font-body)] text-[12px] text-[#9C8E80]">
-            This will be your public store URL: retailpuzzle.pk/store/{slug}
+            This will be your public store URL: luxiq.com/store/{slug}
           </p>
         </div>
 

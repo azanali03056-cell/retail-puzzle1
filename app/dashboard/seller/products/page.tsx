@@ -36,7 +36,7 @@ export default function ProductsPage() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const allCustom = getCustomProducts()
-      const sellerId = user?.id || 'retail-puzzle-seller-id'
+      const sellerId = user?.id || 'luxiq-seller-id'
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setProducts(allCustom.filter((p: Product) => p.sellerId === sellerId))
     }

@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/seller/'],
     },
-    sitemap: 'https://retail-puzzle.vercel.app/sitemap.xml',
+    sitemap: 'https://luxiq.vercel.app/sitemap.xml',
   }
 }

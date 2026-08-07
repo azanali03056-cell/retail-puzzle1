@@ -15,16 +15,16 @@ export async function generateMetadata(
 
   if (!seller) {
     return {
-      title: 'Store Not Found | Retail Puzzle',
+      title: 'Store Not Found | Luxiq',
       description: 'The store you are looking for does not exist.',
     }
   }
 
   return {
-    title: `${seller.storeName} | Retail Puzzle`,
+    title: `${seller.storeName} | Luxiq`,
     description: seller.description,
     openGraph: {
-      title: `${seller.storeName} on Retail Puzzle`,
+      title: `${seller.storeName} on Luxiq`,
       description: seller.description,
       type: 'website',
     },
@@ -45,7 +45,7 @@ export default async function StorePage({ params }: Props) {
     '@type': 'Organization',
     name: seller.storeName,
     description: seller.description,
-    url: `https://retail-puzzle.vercel.app/store/${seller.storeSlug}`,
+    url: `https://luxiq.vercel.app/store/${seller.storeSlug}`,
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: seller.rating,

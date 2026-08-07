@@ -14,11 +14,11 @@ export async function generateMetadata(
   const categoryName = getCategoryName(slug);
 
   return {
-    title: `${categoryName} Products | Retail Puzzle`,
-    description: `Shop the best ${categoryName} products from verified sellers on Retail Puzzle.`,
+    title: `${categoryName} Products | Luxiq`,
+    description: `Shop the best ${categoryName} products from verified sellers on Luxiq.`,
     openGraph: {
-      title: `${categoryName} | Retail Puzzle`,
-      description: `Shop the best ${categoryName} products from verified sellers on Retail Puzzle.`,
+      title: `${categoryName} | Luxiq`,
+      description: `Shop the best ${categoryName} products from verified sellers on Luxiq.`,
       type: 'website',
     },
   }
@@ -37,13 +37,13 @@ export default async function CategoryPage({ params }: Props) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://retail-puzzle.vercel.app/'
+        item: 'https://luxiq.vercel.app/'
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: categoryName,
-        item: `https://retail-puzzle.vercel.app/categories/${slug}`
+        item: `https://luxiq.vercel.app/categories/${slug}`
       }
     ]
   };

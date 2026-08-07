@@ -17,7 +17,7 @@ function NewsletterForm() {
       toast({
         variant: 'success',
         title: "You're on the list!",
-        description: 'Welcome to the Retail Puzzle community.',
+        description: 'Welcome to the Luxiq community.',
       });
       setEmail('');
       setSubmitting(false);

@@ -6,8 +6,8 @@ import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { ShieldCheck, Star, HeartHandshake, Zap } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About Us | Retail Puzzle — Pakistan\'s Premium Marketplace',
-  description: 'Learn about Retail Puzzle\'s mission to build Pakistan\'s most trusted, premium e-commerce marketplace connecting authentic sellers with discerning buyers.',
+  title: 'About Us | Luxiq — Pakistan\'s Premium Marketplace',
+  description: 'Learn about Luxiq\'s mission to build Pakistan\'s most trusted, premium e-commerce marketplace connecting authentic sellers with discerning buyers.',
 };
 
 const VALUES = [
@@ -57,7 +57,7 @@ export default function AboutPage() {
               Built for <span className="text-[#C8963A]">Pakistan.</span><br />Built for <span className="text-[#C8963A]">Excellence.</span>
             </h1>
             <p className="font-[family-name:var(--font-body)] text-[17px] text-white/65 leading-relaxed max-w-xl mx-auto">
-              Retail Puzzle was founded with a single mission: to give Pakistan a truly premium, trustworthy marketplace where every transaction is a pleasure.
+              Luxiq was founded with a single mission: to give Pakistan a truly premium, trustworthy marketplace where every transaction is a pleasure.
             </p>
           </div>
         </section>

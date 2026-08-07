@@ -16,7 +16,7 @@ export interface DispatchedProps {
 export const DispatchedEmail = ({
   buyerName = 'Customer',
   buyerEmail,
-  orderNumber = 'RP-000000',
+  orderNumber = 'LXQ-000000',
   carrier = 'TCS',
   trackingNumber = '1234567890',
   trackingUrl = '#',

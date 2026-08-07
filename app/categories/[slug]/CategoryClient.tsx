@@ -31,7 +31,7 @@ export function CategoryClient({ slug }: { slug: string }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    document.title = `${categoryName} | Retail Puzzle — Pakistan's Premium Marketplace`;
+    document.title = `${categoryName} | Luxiq — Pakistan's Premium Marketplace`;
   }, [categoryName]);
 
   useEffect(() => {

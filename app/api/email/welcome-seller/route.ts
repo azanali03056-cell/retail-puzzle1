@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
     
     const result = await sendEmail({
       to: data.sellerEmail, // ensure sellerEmail is sent by the client
-      subject: `Welcome to Retail Puzzle — Your Store is Live!`,
+      subject: `Welcome to Luxiq — Your Store is Live!`,
       html,
     })
     

@@ -36,7 +36,7 @@ export function StepPayment({ onNext, onBack, defaultValues }: StepPaymentProps)
         Set Up Your Payment Account
       </h2>
       <p className="font-[family-name:var(--font-body)] text-base text-[#6B5E4E] mb-8">
-        This is where Retail Puzzle will send your earnings after each sale. At least one payment method required.
+        This is where Luxiq will send your earnings after each sale. At least one payment method required.
       </p>
 
       <div className="bg-[#FDF5E6] border border-[#C8963A]/30 rounded-lg p-4 mb-6 flex items-start gap-3">

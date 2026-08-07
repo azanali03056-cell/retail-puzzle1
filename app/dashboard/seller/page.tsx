@@ -53,14 +53,14 @@ export default function SellerDashboardOverview() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const allCustom = getCustomProducts()
-      const sellerId = user?.id || 'retail-puzzle-seller-id'
+      const sellerId = user?.id || 'luxiq-seller-id'
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const myProducts = allCustom.filter((p: any) => p.sellerId === sellerId)
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveProductsCount(myProducts.length)
 
       // Fetch custom orders
-      const storedOrders = localStorage.getItem('rp_custom_orders')
+      const storedOrders = localStorage.getItem('lxq_custom_orders')
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const myOrders = storedOrders ? JSON.parse(storedOrders).filter((o: any) => o.sellerId === sellerId) : []
       setOrdersCount(myOrders.length)

@@ -15,7 +15,7 @@ export default function SellersPage() {
                         Our Sellers
                     </h1>
                     <p className="font-[family-name:var(--font-body)] text-[#6B5E4E] text-lg mb-10">
-                        Discover premium verified sellers on Retail Puzzle
+                        Discover premium verified sellers on Luxiq
                     </p>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                         {SELLERS.map(seller => (
@@ -54,7 +54,7 @@ export default function SellersPage() {
                     </div>
                     <div className="text-center py-12 bg-[#EFE9DE] rounded-xl">
                         <h2 className="font-[family-name:var(--font-display)] text-3xl text-[#1A1510] mb-2">
-                            Want to sell on Retail Puzzle?
+                            Want to sell on Luxiq?
                         </h2>
                         <p className="font-[family-name:var(--font-body)] text-[#6B5E4E] mb-6">
                             Join thousands of sellers. 5% commission only on completed sales.

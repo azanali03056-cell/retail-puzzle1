@@ -52,13 +52,13 @@ export default function OrderTrackingPage({
   const [lookupPhone, setLookupPhone] = useState('')
   const [lookupError, setLookupError] = useState('')
 
-  // Find order in SAMPLE_ORDERS (for demo, default to RP-20250622-0104 if orderNumber matches or as fallback)
+  // Find order in SAMPLE_ORDERS (for demo, default to LXQ-20250622-0104 if orderNumber matches or as fallback)
   const foundOrder = SAMPLE_ORDERS.find(
     (o) => o.orderNumber.toLowerCase() === orderNumber.toLowerCase()
   )
 
   // Demo fallback order if specific ID requested isn't found
-  const order: Order | undefined = foundOrder || (orderNumber.startsWith('RP-') ? SAMPLE_ORDERS[1] : undefined)
+  const order: Order | undefined = foundOrder || (orderNumber.startsWith('LXQ-') ? SAMPLE_ORDERS[1] : undefined)
 
   const formatPrice = (p: number) => `PKR ${p.toLocaleString('en-PK')}`
   const formatDate = (iso?: string) => {
@@ -106,7 +106,7 @@ export default function OrderTrackingPage({
               <form onSubmit={handleLookup} className="space-y-4 text-left">
                 <Input
                   label="Order Number"
-                  placeholder="RP-20250622-0104"
+                  placeholder="LXQ-20250622-0104"
                   value={lookupOrderNumber}
                   onChange={(e) => setLookupOrderNumber(e.target.value)}
                   error={lookupError}
@@ -125,8 +125,8 @@ export default function OrderTrackingPage({
               <div className="mt-6 pt-4 border-t border-[#DDD4C4]/60">
                 <p className="font-[family-name:var(--font-body)] text-[13px] text-[#9C8E80]">
                   Need help? Contact support at{' '}
-                  <a href="mailto:support@retailpuzzle.pk" className="text-[#C8963A] underline">
-                    support@retailpuzzle.pk
+                  <a href="mailto:support@luxiq.com" className="text-[#C8963A] underline">
+                    support@luxiq.com
                   </a>
                 </p>
               </div>

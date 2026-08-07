@@ -23,17 +23,17 @@ export async function generateMetadata(
 
   if (!product) {
     return {
-      title: 'Product Not Found | Retail Puzzle',
+      title: 'Product Not Found | Luxiq',
       description: 'The product you are looking for does not exist.',
     }
   }
 
   const images = product.image ? [product.image] : [];
 
-  const productDesc = `Buy ${product.title} by ${product.brand} on Retail Puzzle for Rs. ${product.price.toLocaleString()}.`;
+  const productDesc = `Buy ${product.title} by ${product.brand} on Luxiq for Rs. ${product.price.toLocaleString()}.`;
 
   return {
-    title: `${product.title} | Retail Puzzle`,
+    title: `${product.title} | Luxiq`,
     description: productDesc,
     openGraph: {
       title: product.title,
@@ -68,7 +68,7 @@ export default async function ProductDetailPage({ params }: Props) {
   }
 
   const categoryName = product.category.charAt(0).toUpperCase() + product.category.slice(1);
-  const productDesc = `Buy ${product.title} by ${product.brand} on Retail Puzzle for Rs. ${product.price.toLocaleString()}.`;
+  const productDesc = `Buy ${product.title} by ${product.brand} on Luxiq for Rs. ${product.price.toLocaleString()}.`;
 
   // Generate JSON-LD Schema
   const jsonLd = {
@@ -84,7 +84,7 @@ export default async function ProductDetailPage({ params }: Props) {
     },
     offers: {
       '@type': 'Offer',
-      url: `https://retail-puzzle.vercel.app/products/${product.slug || product.id}`,
+      url: `https://luxiq.vercel.app/products/${product.slug || product.id}`,
       priceCurrency: 'PKR',
       price: product.price,
       itemCondition: 'https://schema.org/NewCondition',

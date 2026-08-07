@@ -31,7 +31,7 @@ export const SellerWelcomeEmail = ({
               </Text>
               <Text style={{ fontFamily: fonts.body, color: colors.text, fontSize: '16px', margin: 0, lineHeight: '1.5' }}>
                 Congratulations {sellerName}!<br/>
-                {storeName} is now live on Retail Puzzle.
+                {storeName} is now live on Luxiq.
               </Text>
             </div>
 
@@ -75,7 +75,7 @@ export const SellerWelcomeEmail = ({
 
             <div style={{ backgroundColor: '#FDF8F8', border: `1px solid ${colors.danger}`, borderRadius: '8px', padding: '16px', textAlign: 'center', marginBottom: '32px' }}>
               <Text style={{ fontFamily: fonts.body, color: colors.text, fontSize: '14px', margin: 0, lineHeight: '1.5' }}>
-                Retail Puzzle charges <strong>5% commission</strong> on completed sales only. No upfront costs, no monthly fees.
+                Luxiq charges <strong>5% commission</strong> on completed sales only. No upfront costs, no monthly fees.
               </Text>
             </div>
 

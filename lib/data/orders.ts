@@ -49,7 +49,7 @@ export interface Order {
 export const SAMPLE_ORDERS: Order[] = [
   {
     id: 'ord-001',
-    orderNumber: 'RP-20250615-0089',
+    orderNumber: 'LXQ-20250615-0089',
     status: 'delivered',
     paymentMethod: 'jazzcash',
     paymentStatus: 'paid',
@@ -86,7 +86,7 @@ export const SAMPLE_ORDERS: Order[] = [
   },
   {
     id: 'ord-002',
-    orderNumber: 'RP-20250622-0104',
+    orderNumber: 'LXQ-20250622-0104',
     status: 'dispatched',
     paymentMethod: 'easypaisa',
     paymentStatus: 'paid',
@@ -121,7 +121,7 @@ export const SAMPLE_ORDERS: Order[] = [
   },
   {
     id: 'ord-003',
-    orderNumber: 'RP-20250701-0118',
+    orderNumber: 'LXQ-20250701-0118',
     status: 'processing',
     paymentMethod: 'cod',
     paymentStatus: 'cod',

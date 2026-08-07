@@ -68,7 +68,7 @@ export default function OrderConfirmedPage({ params }: { params: Promise<{ id: s
               mounted ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
             }`}
           >
-            Thank you for shopping on Retail Puzzle
+            Thank you for shopping on Luxiq
           </p>
         </div>
 
@@ -178,7 +178,7 @@ export default function OrderConfirmedPage({ params }: { params: Promise<{ id: s
           <p className="font-[family-name:var(--font-body)] text-[13px] text-[#9C8E80] mb-2">Share your purchase:</p>
           <div className="flex items-center justify-center gap-3">
             <a
-              href={`https://wa.me/?text=${encodeURIComponent(`Just ordered from Retail Puzzle! 🛍️ Check it out: https://retailpuzzle.pk`)}`}
+              href={`https://wa.me/?text=${encodeURIComponent(`Just ordered from Luxiq! 🛍️ Check it out: https://luxiq.com`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-full bg-[#25D366]/10 flex items-center justify-center text-[#25D366] hover:bg-[#25D366]/20 transition-colors"

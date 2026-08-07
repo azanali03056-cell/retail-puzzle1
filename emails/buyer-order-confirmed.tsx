@@ -27,7 +27,7 @@ export interface OrderConfirmedProps {
 export const OrderConfirmedEmail = ({
   buyerName = 'Customer',
   buyerEmail,
-  orderNumber = 'RP-000000',
+  orderNumber = 'LXQ-000000',
   items = [],
   subtotal = 0,
   deliveryFee = 0,

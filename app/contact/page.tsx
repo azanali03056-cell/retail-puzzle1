@@ -11,7 +11,7 @@ const CONTACT_INFO = [
   {
     icon: Mail,
     title: 'Email Us',
-    detail: 'support@retailpuzzle.pk',
+    detail: 'support@luxiq.com',
     sub: 'We reply within 24 hours',
   },
   {

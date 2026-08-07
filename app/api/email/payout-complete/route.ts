@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
     
     const result = await sendEmail({
       to: data.sellerEmail,
-      subject: `Payout Processed — PKR ${data.amount.toLocaleString()} | Retail Puzzle`,
+      subject: `Payout Processed — PKR ${data.amount.toLocaleString()} | Luxiq`,
       html,
     })
     

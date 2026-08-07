@@ -14,7 +14,7 @@ export interface DeliveredProps {
 export const DeliveredEmail = ({
   buyerName = 'Customer',
   buyerEmail,
-  orderNumber = 'RP-000000',
+  orderNumber = 'LXQ-000000',
   items = [],
   reviewUrl = '#',
   returnUrl = '#',

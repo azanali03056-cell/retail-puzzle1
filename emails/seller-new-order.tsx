@@ -19,7 +19,7 @@ export interface NewOrderProps {
 
 export const NewOrderEmail = ({
   sellerStoreName = 'Seller',
-  orderNumber = 'RP-000000',
+  orderNumber = 'LXQ-000000',
   items = [],
   total = 0,
   buyerCity = '',

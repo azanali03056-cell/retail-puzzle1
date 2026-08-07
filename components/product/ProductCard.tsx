@@ -11,7 +11,7 @@ export function ProductCard({ product }: { product: Product }) {
   const [isWishlisted, setIsWishlisted] = useState(() => {
     if (typeof window === 'undefined') return false
     try {
-      const stored = JSON.parse(localStorage.getItem('rp_wishlist') || '[]')
+      const stored = JSON.parse(localStorage.getItem('lxq_wishlist') || '[]')
       return stored.includes(product.id)
     } catch {
       return false
@@ -23,12 +23,12 @@ export function ProductCard({ product }: { product: Product }) {
     e.stopPropagation();
     try {
       const stored: string[] = JSON.parse(
-        localStorage.getItem('rp_wishlist') || '[]'
+        localStorage.getItem('lxq_wishlist') || '[]'
       )
       const updated = isWishlisted
         ? stored.filter(id => id !== product.id)
         : [...stored, product.id]
-      localStorage.setItem('rp_wishlist', JSON.stringify(updated))
+      localStorage.setItem('lxq_wishlist', JSON.stringify(updated))
       setIsWishlisted(!isWishlisted)
     } catch {
       console.error('Wishlist error')

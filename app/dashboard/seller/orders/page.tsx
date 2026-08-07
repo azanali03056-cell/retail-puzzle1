@@ -22,14 +22,14 @@ interface Order {
 }
 
 const ALL_ORDERS: Order[] = [
-  { id: 'RP-20250601-0042', date: 'Jun 1, 2025', product: 'Embroidered Lawn Suit', city: 'Karachi', amount: 5490, payment: 'JazzCash', status: 'Pending' },
-  { id: 'RP-20250601-0040', date: 'Jun 1, 2025', product: 'Leather Wallet', city: 'Multan', amount: 3200, payment: 'COD', status: 'Pending' },
-  { id: 'RP-20250601-0039', date: 'Jun 1, 2025', product: 'Pashmina Shawl', city: 'Lahore', amount: 28500, payment: 'EasyPaisa', status: 'Processing' },
-  { id: 'RP-20250531-0038', date: 'May 31, 2025', product: 'Cotton Kurta Set', city: 'Peshawar', amount: 4100, payment: 'JazzCash', status: 'Pending' },
-  { id: 'RP-20250531-0035', date: 'May 31, 2025', product: 'Leather Crossbody Bag', city: 'Islamabad', amount: 7850, payment: 'COD', status: 'Dispatched' },
-  { id: 'RP-20250530-0028', date: 'May 30, 2025', product: 'Silk Formal Maxi', city: 'Rawalpindi', amount: 12990, payment: 'EasyPaisa', status: 'Delivered' },
-  { id: 'RP-20250529-0021', date: 'May 29, 2025', product: 'Hand-Woven Silk Scarf', city: 'Faisalabad', amount: 4200, payment: 'JazzCash', status: 'Delivered' },
-  { id: 'RP-20250528-0017', date: 'May 28, 2025', product: 'Embroidered Dupatta', city: 'Quetta', amount: 2800, payment: 'EasyPaisa', status: 'Cancelled' },
+  { id: 'LXQ-20250601-0042', date: 'Jun 1, 2025', product: 'Embroidered Lawn Suit', city: 'Karachi', amount: 5490, payment: 'JazzCash', status: 'Pending' },
+  { id: 'LXQ-20250601-0040', date: 'Jun 1, 2025', product: 'Leather Wallet', city: 'Multan', amount: 3200, payment: 'COD', status: 'Pending' },
+  { id: 'LXQ-20250601-0039', date: 'Jun 1, 2025', product: 'Pashmina Shawl', city: 'Lahore', amount: 28500, payment: 'EasyPaisa', status: 'Processing' },
+  { id: 'LXQ-20250531-0038', date: 'May 31, 2025', product: 'Cotton Kurta Set', city: 'Peshawar', amount: 4100, payment: 'JazzCash', status: 'Pending' },
+  { id: 'LXQ-20250531-0035', date: 'May 31, 2025', product: 'Leather Crossbody Bag', city: 'Islamabad', amount: 7850, payment: 'COD', status: 'Dispatched' },
+  { id: 'LXQ-20250530-0028', date: 'May 30, 2025', product: 'Silk Formal Maxi', city: 'Rawalpindi', amount: 12990, payment: 'EasyPaisa', status: 'Delivered' },
+  { id: 'LXQ-20250529-0021', date: 'May 29, 2025', product: 'Hand-Woven Silk Scarf', city: 'Faisalabad', amount: 4200, payment: 'JazzCash', status: 'Delivered' },
+  { id: 'LXQ-20250528-0017', date: 'May 28, 2025', product: 'Embroidered Dupatta', city: 'Quetta', amount: 2800, payment: 'EasyPaisa', status: 'Cancelled' },
 ]
 
 const statusBadgeMap: Record<OrderStatus, 'newArrival' | 'sale' | 'category' | 'inStock' | 'outOfStock'> = {

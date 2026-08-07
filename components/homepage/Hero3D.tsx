@@ -195,15 +195,17 @@ export function Hero3D() {
           const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
           // Animation loop
-          let animFrameId: number;
-          const tick = () => {
-            animFrameId = requestAnimationFrame(tick);
-            if (model) {
-              model.rotation.y += 0.008;
+          const modelRef: { current: any } = { current: model };
+          let rafId: number;
+
+          const animate = () => {
+            rafId = window.requestAnimationFrame(animate);
+            if (modelRef.current) {
+              modelRef.current.rotation.y += 0.006;
             }
             renderer.render(scene, camera);
           };
-          tick();
+          animate();
 
           // GSAP ScrollTrigger
           if (heroRef.current && !prefersReducedMotion) {
@@ -244,7 +246,7 @@ export function Hero3D() {
 
           // Cleanup
           cleanupRef.current = () => {
-            cancelAnimationFrame(animFrameId);
+            window.cancelAnimationFrame(rafId);
             window.removeEventListener('mousemove', handleMouseMove);
             window.removeEventListener('resize', handleResize);
             ScrollTrigger.getAll().forEach((t) => t.kill());

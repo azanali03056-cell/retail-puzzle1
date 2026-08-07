@@ -7,7 +7,7 @@ interface GeminiKeyManagerProps {
     onKeyChange?: (hasKey: boolean) => void
 }
 
-const STORAGE_KEY = 'rp_gemini_key'
+const STORAGE_KEY = 'lxq_gemini_key'
 
 export function GeminiKeyManager({ onKeyChange }: GeminiKeyManagerProps) {
     const [apiKey, setApiKey] = useState('')
@@ -240,7 +240,7 @@ export function GeminiKeyManager({ onKeyChange }: GeminiKeyManagerProps) {
 
             {/* Security note */}
             <p className="font-[family-name:var(--font-body)] text-xs text-[#9C8E80] mt-4 leading-relaxed">
-                🔒 Your API key is stored only in your browser. It is never stored on Retail Puzzle servers.
+                🔒 Your API key is stored only in your browser. It is never stored on Luxiq servers.
                 Only you can see and use it.
             </p>
         </div>

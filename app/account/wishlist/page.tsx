@@ -10,7 +10,7 @@ import { useCart } from '@/hooks/useCart'
 import { useToast } from '@/components/ui/Toast'
 import { Heart, ShoppingBag, X } from 'lucide-react'
 
-const WISHLIST_KEY = 'rp_wishlist'
+const WISHLIST_KEY = 'lxq_wishlist'
 
 const getWishlistIds = (): string[] => {
   if (typeof window === 'undefined') return []

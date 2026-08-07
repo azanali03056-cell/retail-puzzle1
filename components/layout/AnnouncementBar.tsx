@@ -3,10 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 
-const STORAGE_KEY = 'rp_announcement_dismissed';
+const STORAGE_KEY = 'lxq_announcement_dismissed';
 
 const MESSAGES = [
-  '🎉 Welcome to Retail Puzzle — Pakistan\'s Premium Marketplace',
+  '🎉 Welcome to Luxiq — Pakistan\'s Premium Marketplace',
   '💵 Cash on Delivery available nationwide — zero risk',
   '✅ Free seller signup — only 5% on sales, nothing else',
   '🚚 Free delivery on orders above PKR 2,000',

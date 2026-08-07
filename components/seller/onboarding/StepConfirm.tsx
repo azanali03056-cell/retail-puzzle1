@@ -117,7 +117,7 @@ export function StepConfirm({ formData, onBack, onSubmit, isSubmitting }: StepCo
           className="mt-1 w-5 h-5 rounded border-[#DDD4C4] text-[#C8963A] focus:ring-[#C8963A]"
         />
         <p className="font-[family-name:var(--font-body)] text-sm text-[#1A1510] leading-relaxed font-medium">
-          I confirm all information is accurate and I agree to Retail Puzzle&apos;s Seller Agreement and Terms of Service.
+          I confirm all information is accurate and I agree to Luxiq&apos;s Seller Agreement and Terms of Service.
         </p>
       </div>
 

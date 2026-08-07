@@ -79,7 +79,7 @@ export function getCategoryName(slug: string): string {
 export function getCustomProducts(): Product[] {
   if (typeof window === 'undefined') return []
   try {
-    const stored = localStorage.getItem('rp_custom_products')
+    const stored = localStorage.getItem('lxq_custom_products')
     return stored ? JSON.parse(stored) : []
   } catch {
     return []
@@ -91,7 +91,7 @@ export function saveCustomProduct(product: Product) {
   try {
     const current = getCustomProducts()
     const updated = [product, ...current.filter(p => p.id !== product.id)]
-    localStorage.setItem('rp_custom_products', JSON.stringify(updated))
+    localStorage.setItem('lxq_custom_products', JSON.stringify(updated))
   } catch (e) {
     console.error('Failed to save product to localStorage', e)
   }
@@ -99,9 +99,9 @@ export function saveCustomProduct(product: Product) {
 
 export function getHomepageProducts(section: 'newArrivals' | 'trending' | 'premium' | 'all'): Product[] {
   const custom = getCustomProducts()
-  // Filter products by brand "Retail Puzzle"
+  // Filter products by brand "Luxiq"
   const rpProducts = custom.filter(
-    p => p.brand.toLowerCase() === 'retail puzzle' || p.storeSlug === 'retail-puzzle'
+    p => p.brand.toLowerCase() === 'Luxiq' || p.storeSlug === 'luxiq'
   )
 
   let placeholders: Product[] = []

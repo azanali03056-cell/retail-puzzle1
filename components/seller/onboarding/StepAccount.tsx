@@ -142,7 +142,7 @@ export function StepAccount({ onNext, isSignedIn, userEmail, userName }: StepAcc
                 {' '}and{' '}
                 <Link href="#" className="text-[#C8963A] hover:underline">Privacy Policy</Link>.
                 <p className="mt-1 font-semibold text-[#1A1510]">
-                  I understand that Retail Puzzle charges a 5% commission on completed sales.
+                  I understand that Luxiq charges a 5% commission on completed sales.
                 </p>
                 {errors.agreement && <p className="mt-1 text-xs text-[#C43B3B]">{errors.agreement.message as string}</p>}
               </div>

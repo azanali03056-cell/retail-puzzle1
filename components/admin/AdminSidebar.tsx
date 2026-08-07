@@ -37,7 +37,7 @@ export function AdminSidebar() {
       <div className="p-6">
         <Link href="/dashboard/admin" className="block">
           <h1 className="font-display text-2xl font-semibold tracking-wide text-white">
-            RETAIL PUZZLE
+            Luxiq
           </h1>
           <p className="text-[#9C8E80] text-sm mt-1">Admin Portal</p>
         </Link>

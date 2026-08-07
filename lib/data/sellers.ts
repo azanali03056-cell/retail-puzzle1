@@ -69,7 +69,7 @@ export const SELLERS: Seller[] = [
     policies: {
       returns: '14-day return policy',
       shipping: 'Free shipping on orders above PKR 3,000',
-      authentic: 'Official Khaadi store on Retail Puzzle',
+      authentic: 'Official Khaadi store on Luxiq',
     },
     status: 'approved',
   },
@@ -78,7 +78,7 @@ export const SELLERS: Seller[] = [
     storeSlug: 'samsung-pk',
     storeName: 'Samsung Pakistan',
     description:
-      'Official Samsung store on Retail Puzzle. Shop the latest Galaxy phones, tablets, audio, and accessories with official warranty and genuine products.',
+      'Official Samsung store on Luxiq. Shop the latest Galaxy phones, tablets, audio, and accessories with official warranty and genuine products.',
     city: 'Islamabad',
     province: 'ICT',
     memberSince: 'June 2023',

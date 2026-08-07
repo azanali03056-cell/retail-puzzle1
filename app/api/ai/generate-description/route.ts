@@ -15,9 +15,9 @@ function generateSmartFallback(summary: string, category: string) {
   
   return {
     description: `Elevate your collection with this premium ${category || 'handcrafted'} product: ${summary.trim()}. Carefully crafted with exceptional attention to detail, premium materials, and fine craftsmanship for long-lasting quality and style. Designed specifically for discerning buyers who appreciate authentic quality and comfort. Ideal for everyday use as well as special occasions.`,
-    meta_title: `${title} | Retail Puzzle Premium`,
+    meta_title: `${title} | Luxiq Premium`,
     meta_description: `Discover ${summary.slice(0, 90)}. Premium quality, authentic finish, and fast delivery across Pakistan.`,
-    keywords: [category || 'fashion', 'handcrafted', 'pakistan', 'premium', 'luxury', 'retail-puzzle']
+    keywords: [category || 'fashion', 'handcrafted', 'pakistan', 'premium', 'luxury', 'luxiq']
   }
 }
 
@@ -102,7 +102,7 @@ export async function POST(req: NextRequest) {
     const trimmedKey = gemini_key.trim()
     const model = await getModelName(trimmedKey)
 
-    const prompt = `You are a product copywriter for Retail Puzzle, Pakistan's premium e-commerce marketplace. Write compelling, honest, professional product copy in English.
+    const prompt = `You are a product copywriter for Luxiq, Pakistan's premium e-commerce marketplace. Write compelling, honest, professional product copy in English.
 
 Category: ${category || 'General'}
 Product info from seller: ${product_summary}

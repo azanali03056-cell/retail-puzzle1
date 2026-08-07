@@ -103,7 +103,7 @@ export function BasicInfoSection({ formData, onChange }: BasicInfoSectionProps) 
         />
         <div className="flex items-center justify-between mt-1.5">
           <p className="font-[family-name:var(--font-body)] text-[12px] text-[#9C8E80]">
-            URL: retailpuzzle.pk/products/{formData.slug || '[auto-generated-slug]'}
+            URL: luxiq.com/products/{formData.slug || '[auto-generated-slug]'}
           </p>
           <span className={`font-[family-name:var(--font-body)] text-[12px] ${formData.title.length > 80 ? 'text-[#B8860B]' : 'text-[#9C8E80]'}`}>
             {formData.title.length}/100

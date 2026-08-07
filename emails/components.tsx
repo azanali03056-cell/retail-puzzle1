@@ -46,7 +46,7 @@ export const Footer = ({ email }: { email?: string }) => (
     fontFamily: fonts.body,
   }}>
     <p style={{ margin: '0 0 8px', color: colors.text, fontSize: '14px', fontWeight: 'bold' }}>
-      © 2026 Retail Puzzle — Pakistan&apos;s Premium Marketplace
+      © 2026 Luxiq — Pakistan&apos;s Premium Marketplace
     </p>
     <p style={{ margin: '0 0 16px', color: colors.muted, fontSize: '14px' }}>
       Rawalpindi, Pakistan
@@ -54,7 +54,7 @@ export const Footer = ({ email }: { email?: string }) => (
     {email && (
       <p style={{ margin: '0', color: colors.muted, fontSize: '12px', lineHeight: '1.5' }}>
         This email was sent to {email}.<br/>
-        You received this because you have an account on Retail Puzzle.
+        You received this because you have an account on Luxiq.
       </p>
     )}
   </div>

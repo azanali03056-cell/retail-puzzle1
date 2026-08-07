@@ -29,7 +29,7 @@ const lato = Lato({
 })
 
 export const metadata: Metadata = {
-  title: "Retail Puzzle — Pakistan's Premium Marketplace",
+  title: "Luxiq — Pakistan's Premium Marketplace",
   description: 'Discover premium products from verified sellers. Shop fashion, electronics, beauty, home, and jewelry. JazzCash & EasyPaisa accepted.',
 }
 
@@ -52,11 +52,11 @@ export default function RootLayout({
               __html: JSON.stringify({
                 '@context': 'https://schema.org',
                 '@type': 'WebSite',
-                name: 'Retail Puzzle',
-                url: 'https://retail-puzzle.vercel.app/',
+                name: 'Luxiq',
+                url: 'https://luxiq.vercel.app/',
                 potentialAction: {
                   '@type': 'SearchAction',
-                  target: 'https://retail-puzzle.vercel.app/search?q={search_term_string}',
+                  target: 'https://luxiq.vercel.app/search?q={search_term_string}',
                   'query-input': 'required name=search_term_string'
                 }
               })
@@ -68,9 +68,9 @@ export default function RootLayout({
               __html: JSON.stringify({
                 '@context': 'https://schema.org',
                 '@type': 'Organization',
-                name: 'Retail Puzzle',
-                url: 'https://retail-puzzle.vercel.app/',
-                logo: 'https://retail-puzzle.vercel.app/logo.png',
+                name: 'Luxiq',
+                url: 'https://luxiq.vercel.app/',
+                logo: 'https://luxiq.vercel.app/logo.png',
                 description: 'Pakistan\'s Premium Marketplace'
               })
             }}

@@ -15,11 +15,11 @@ const REVIEW_POOL = {
   electronics: [
     { name: 'Usman T.', rating: 5, date: 'January 5, 2025', text: 'Works flawlessly right out of the box. Build quality is premium and it came with all accessories. Genuine product — I verified the serial number myself.' },
     { name: 'Bilal K.', rating: 4, date: 'December 18, 2024', text: 'Great product for the price. Performance is excellent and battery life is impressive. Packaging was secure and delivery to Rawalpindi was on time.' },
-    { name: 'Zainab M.', rating: 5, date: 'November 28, 2024', text: 'I was worried about buying electronics online but Retail Puzzle delivered the real deal. 100% authentic with warranty card included. Very happy!' },
+    { name: 'Zainab M.', rating: 5, date: 'November 28, 2024', text: 'I was worried about buying electronics online but Luxiq delivered the real deal. 100% authentic with warranty card included. Very happy!' },
   ],
   beauty: [
     { name: 'Ayesha N.', rating: 5, date: 'January 10, 2025', text: 'This product is amazing! My skin feels so much better after just one week. The packaging is beautiful and it arrived sealed — definitely genuine.' },
-    { name: 'Fatima K.', rating: 5, date: 'December 30, 2024', text: 'I have been looking for this brand everywhere and finally found it on Retail Puzzle. Authentic product with proper expiry date. Will order more.' },
+    { name: 'Fatima K.', rating: 5, date: 'December 30, 2024', text: 'I have been looking for this brand everywhere and finally found it on Luxiq. Authentic product with proper expiry date. Will order more.' },
     { name: 'Rabia S.', rating: 4, date: 'December 5, 2024', text: 'Good product, exactly as described. The texture and fragrance are lovely. Delivered carefully in bubble wrap. Only wish they had more shades available.' },
   ],
   home: [
@@ -65,7 +65,7 @@ export function ProductTabs({ product }: { product: Product }) {
         Whether you&apos;re looking for everyday essentials or a statement piece for a special occasion, {product.title} delivers on all fronts. {product.brand} has long been a trusted name in Pakistan&apos;s premium retail sector, consistently offering products that exceed customer expectations.
       </p>
       <p>
-        Embrace elegance and functionality. Order yours today and experience the distinct quality that sets Retail Puzzle apart from the rest.
+        Embrace elegance and functionality. Order yours today and experience the distinct quality that sets Luxiq apart from the rest.
       </p>
     </div>
   );
@@ -78,7 +78,7 @@ export function ProductTabs({ product }: { product: Product }) {
           { key: 'Category', value: product.category, capitalize: true },
           { key: 'Rating', value: `${product.rating} / 5.0` },
           { key: 'Reviews', value: `${product.reviewCount} total reviews` },
-          { key: 'SKU', value: `RP-${product.id}-001` },
+          { key: 'SKU', value: `LXQ-${product.id}-001` },
           { key: 'Availability', value: product.inStock ? 'In Stock' : 'Out of Stock' },
         ].map((row, idx) => (
           <div key={row.key} className={`grid grid-cols-1 md:grid-cols-3 ${idx < 5 ? 'border-b border-[#DDD4C4]' : ''} ${idx % 2 === 0 ? 'bg-white' : 'bg-[#F8F4EE]'}`}>

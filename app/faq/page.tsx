@@ -59,7 +59,7 @@ const FAQ_CATEGORIES = [
     items: [
       {
         q: 'Are all products authentic?',
-        a: 'Absolutely. Every seller on Retail Puzzle undergoes a rigorous vetting process. We verify business registration, product samples, and maintain ongoing quality standards.',
+        a: 'Absolutely. Every seller on Luxiq undergoes a rigorous vetting process. We verify business registration, product samples, and maintain ongoing quality standards.',
       },
       {
         q: 'How do I become a seller?',
@@ -119,7 +119,7 @@ export default function FAQPage() {
               Frequently Asked <span className="text-[#C8963A]">Questions</span>
             </h1>
             <p className="font-[family-name:var(--font-body)] text-[16px] text-white/60 leading-relaxed">
-              Everything you need to know about shopping, selling, and getting support on Retail Puzzle.
+              Everything you need to know about shopping, selling, and getting support on Luxiq.
             </p>
           </div>
         </section>

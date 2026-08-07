@@ -24,10 +24,10 @@ export async function sendEmail({
     }
 
     // Default to onboarding@resend.dev in dev if using unverified domains,
-    // or standard Retail Puzzle sender in prod.
+    // or standard Luxiq sender in prod.
     const from = process.env.NODE_ENV === 'production'
-      ? 'Retail Puzzle <noreply@retailpuzzle.pk>'
-      : 'Retail Puzzle <onboarding@resend.dev>'
+      ? 'Luxiq <noreply@luxiq.com>'
+      : 'Luxiq <onboarding@resend.dev>'
 
     const { data, error } = await resend.emails.send({
       from,

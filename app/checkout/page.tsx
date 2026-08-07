@@ -121,7 +121,7 @@ export default function CheckoutPage() {
     if (!validateStep3()) return
     setIsPlacing(true)
     await new Promise(resolve => setTimeout(resolve, 2000))
-    const orderNumber = `RP-${Date.now().toString().slice(-8)}`
+    const orderNumber = `LXQ-${Date.now().toString().slice(-8)}`
     
     const orderItems = cart.items.map(i => ({
       title: i.title,
