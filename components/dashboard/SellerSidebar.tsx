@@ -48,8 +48,8 @@ export function SellerSidebar({ storeName = "Origins PK" }: { storeName?: string
       {/* TOP SECTION */}
       <div className={`p-6 ${isCollapsed ? 'items-center px-2' : ''}`}>
         <Link href="/" className={`inline-flex font-[family-name:var(--font-display)] font-semibold tracking-tight mb-8 ${isCollapsed ? 'text-[16px]' : 'text-[20px]'}`}>
-          <span className="text-white">{isCollapsed ? 'R' : 'Retail'}</span>
-          <span className="text-[#C8963A]">{isCollapsed ? 'P' : 'Puzzle'}</span>
+          <span className="text-white">{isCollapsed ? 'L' : 'Lux'}</span>
+          <span className="text-[#C8963A]">{isCollapsed ? 'Q' : 'iq'}</span>
         </Link>
         
         <div className={`flex items-center gap-3 ${isCollapsed ? 'justify-center' : ''}`}>

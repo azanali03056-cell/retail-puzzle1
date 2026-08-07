@@ -63,7 +63,7 @@ export function Newsletter() {
           </span>
 
           <h2 className="font-[family-name:var(--font-display)] font-light text-[32px] sm:text-[40px] md:text-[48px] text-[#FDFAF6] leading-tight mb-4 max-w-xl mx-auto">
-            Stay Ahead of the <span className="text-[#C8963A] font-normal">Puzzle</span>
+            Shop with <span className="text-[#C8963A] font-normal">Intelligence</span>
           </h2>
 
           <p className="font-[family-name:var(--font-body)] font-normal text-[15px] sm:text-[17px] text-white/70 leading-relaxed max-w-lg mx-auto mb-10">

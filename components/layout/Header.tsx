@@ -54,10 +54,10 @@ export function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-0 shrink-0">
             <span className="font-[family-name:var(--font-display)] font-semibold text-[22px] tracking-[0.04em] text-[#FDFAF6]">
-              Retail
+              Lux
             </span>
             <span className="font-[family-name:var(--font-display)] font-semibold text-[22px] tracking-[0.04em] text-[#C8963A]">
-              Puzzle
+              iq
             </span>
           </Link>
 

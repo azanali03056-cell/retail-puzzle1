@@ -72,7 +72,7 @@ export default function AdminSettingsPage() {
                   <label className="block text-sm font-medium text-[#1A1510] mb-1">Support Email</label>
                   <input 
                     type="email" 
-                    defaultValue="support@retailpuzzle.com"
+                    defaultValue="support@luxiq.com"
                     className="w-full max-w-md px-4 py-2 bg-[#FDFAF6] border border-[#DDD4C4] rounded-lg text-sm focus:outline-none focus:border-[#C8963A]"
                   />
                 </div>

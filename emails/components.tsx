@@ -29,8 +29,8 @@ export const Header = () => (
     <table width="100%" style={{ height: '56px' }} cellPadding="0" cellSpacing="0" border={0}>
       <tr>
         <td align="center" valign="middle">
-          <span style={{ color: '#FFFFFF', fontFamily: fonts.display, fontSize: '22px', fontWeight: 'bold' }}>Retail</span>
-          <span style={{ color: colors.amber, fontFamily: fonts.display, fontSize: '22px', fontWeight: 'bold' }}>Puzzle</span>
+          <span style={{ color: '#FFFFFF', fontFamily: fonts.display, fontSize: '22px', fontWeight: 'bold' }}>Lux</span>
+          <span style={{ color: colors.amber, fontFamily: fonts.display, fontSize: '22px', fontWeight: 'bold' }}>iq</span>
         </td>
       </tr>
     </table>

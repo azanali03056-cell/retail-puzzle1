@@ -168,8 +168,8 @@ export default function CheckoutPage() {
         {/* Checkout header */}
         <div className="bg-[#FDFAF6] border-b border-[#DDD4C4] h-14 flex items-center px-4 md:px-8">
           <Link href="/" className="flex items-center gap-0">
-            <span className="font-[family-name:var(--font-display)] font-semibold text-[20px] text-[#1A1510]">Retail</span>
-            <span className="font-[family-name:var(--font-display)] font-semibold text-[20px] text-[#C8963A]">Puzzle</span>
+            <span className="font-[family-name:var(--font-display)] font-semibold text-[20px] text-[#1A1510]">Lux</span>
+            <span className="font-[family-name:var(--font-display)] font-semibold text-[20px] text-[#C8963A]">iq</span>
           </Link>
         </div>
         <div className="flex-1 flex flex-col items-center justify-center gap-4">
@@ -185,8 +185,8 @@ export default function CheckoutPage() {
       {/* Checkout Header */}
       <div className="bg-[#FDFAF6] border-b border-[#DDD4C4] h-14 flex items-center justify-between px-4 md:px-8 shrink-0 sticky top-0 z-30">
         <Link href="/" className="flex items-center gap-0">
-          <span className="font-[family-name:var(--font-display)] font-semibold text-[20px] text-[#1A1510]">Retail</span>
-          <span className="font-[family-name:var(--font-display)] font-semibold text-[20px] text-[#C8963A]">Puzzle</span>
+          <span className="font-[family-name:var(--font-display)] font-semibold text-[20px] text-[#1A1510]">Lux</span>
+          <span className="font-[family-name:var(--font-display)] font-semibold text-[20px] text-[#C8963A]">iq</span>
         </Link>
 
         {/* Step Indicator */}

@@ -89,8 +89,8 @@ export default function SellerSignupPage() {
       <div className="fixed top-0 left-0 right-0 h-16 bg-[#FDFAF6] border-b border-[#DDD4C4] z-50">
         <div className="max-w-7xl mx-auto px-4 h-full flex items-center justify-between">
           <Link href="/" className="font-[family-name:var(--font-display)] font-semibold text-xl tracking-tight">
-            <span className="bg-[#0D0B08] text-white px-2 py-0.5 rounded-l-md">Retail</span>
-            <span className="text-[#C8963A]">Puzzle</span>
+            <span className="bg-[#0D0B08] text-white px-2 py-0.5 rounded-l-md">Lux</span>
+            <span className="text-[#C8963A]">iq</span>
           </Link>
           <div className="flex items-center gap-3 font-[family-name:var(--font-body)] text-sm">
             <span className="text-[#6B5E4E] hidden sm:inline">Already a seller?</span>

@@ -5,4 +5,4 @@ Disallow: /account/
 Disallow: /api/
 Disallow: /auth/
 
-Sitemap: https://retail-puzzle.vercel.app/sitemap.xml
+Sitemap: https://luxiq.vercel.app/sitemap.xml

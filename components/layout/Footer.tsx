@@ -70,14 +70,14 @@ export function Footer() {
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="inline-flex items-center mb-5">
               <span className="font-[family-name:var(--font-display)] font-semibold text-[22px] text-[#FDFAF6]">
-                Retail
+                Lux
               </span>
               <span className="font-[family-name:var(--font-display)] font-semibold text-[22px] text-[#C8963A]">
-                Puzzle
+                iq
               </span>
             </Link>
             <p className="font-[family-name:var(--font-body)] font-normal text-[14px] text-white/50 leading-relaxed mb-3">
-              Pakistan&apos;s premium marketplace connecting authentic sellers with discerning buyers.
+              Premium Marketplace — Worldwide connecting authentic sellers with discerning buyers.
             </p>
             <p className="font-[family-name:var(--font-heading)] font-semibold text-[10px] uppercase tracking-[0.15em] text-white/30 mb-5">
               Every Piece. Premium.
