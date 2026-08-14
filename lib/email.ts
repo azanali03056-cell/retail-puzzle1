@@ -1,7 +1,5 @@
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
-
 export interface EmailResult {
   success: boolean
   messageId?: string
@@ -18,10 +16,13 @@ export async function sendEmail({
   html: string
 }): Promise<EmailResult> {
   try {
-    if (!process.env.RESEND_API_KEY) {
-      console.error('RESEND_API_KEY not set')
+    const apiKey = process.env.RESEND_API_KEY
+    if (!apiKey) {
+      console.warn('RESEND_API_KEY not set. Email not sent.')
       return { success: false, error: 'Email service not configured' }
     }
+
+    const resend = new Resend(apiKey)
 
     // Default to onboarding@resend.dev in dev if using unverified domains,
     // or standard Luxiq sender in prod.
@@ -47,3 +48,4 @@ export async function sendEmail({
     return { success: false, error: err instanceof Error ? err.message : 'Failed to send email' }
   }
 }
+
