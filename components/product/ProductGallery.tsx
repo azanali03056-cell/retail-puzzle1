@@ -46,7 +46,6 @@ export function ProductGallery({ product }: { product: Product }) {
         style={!hasImage ? { background: images[selectedImage] } : undefined}
       >
         {hasImage && (
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img 
             src={imageSource} 
             alt={product.title} 
@@ -67,7 +66,6 @@ export function ProductGallery({ product }: { product: Product }) {
             className={`w-[64px] h-[64px] relative rounded border overflow-hidden shrink-0 transition-all ${selectedImage === idx ? 'border-2 border-[#C8963A]' : 'border-[#DDD4C4] hover:border-[#1A1510]'}`}
           >
             {hasImage ? (
-               {/* eslint-disable-next-line @next/next/no-img-element */}
                <img src={imageSource} alt="" className="absolute inset-0 w-full h-full object-cover" />
             ) : (
                <div className="w-full h-full bg-[#EFE9DE]" style={{ background: bg }}></div>

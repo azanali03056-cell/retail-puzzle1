@@ -53,7 +53,6 @@ export function PremiumPicks() {
               className="group relative bg-[#FDFAF6] rounded-[12px] overflow-hidden md:row-span-2 min-h-[400px] flex flex-col justify-end"
             >
               {featured.image ? (
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={featured.image}
                   alt={featured.title}
@@ -107,7 +106,6 @@ export function PremiumPicks() {
               >
                 <div className={`w-[140px] md:w-[180px] shrink-0 bg-gradient-to-br ${getGradient(product.category)} relative overflow-hidden`}>
                   {product.image ? (
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={product.image}
                       alt={product.title}

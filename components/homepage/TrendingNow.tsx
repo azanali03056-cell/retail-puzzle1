@@ -51,7 +51,6 @@ export function TrendingNow() {
             >
               <div className={`relative aspect-[4/5] rounded-[8px] bg-gradient-to-br ${getGradient(product.category)} overflow-hidden mb-3`}>
                 {product.image ? (
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={product.image}
                     alt={product.title}

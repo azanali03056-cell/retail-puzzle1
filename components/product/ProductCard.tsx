@@ -52,7 +52,6 @@ export function ProductCard({ product }: { product: Product }) {
     <Link href={`/products/${product.slug || product.id}`} className={`group bg-[#FDFAF6] border border-[#DDD4C4] hover:border-[#C8963A]/60 rounded-xl overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_16px_36px_rgba(200,150,58,0.12)] flex flex-col h-full ${product.stockCount === 0 ? 'opacity-60' : ''}`}>
       <div className="block relative w-full aspect-[4/5] bg-[#EFE9DE] shrink-0 overflow-hidden">
         {product.image ? (
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={product.image}
             alt={product.title}
